@@ -43,6 +43,10 @@ The quick check covers the catalogues, local witnesses, finite rings, erasures a
 
 Shared algorithms live in [sardines](sardines/). Paper-specific experiments and data live together under [papers](papers/). The [series guide](papers/README.md) describes how to add a paper without moving prior results.
 
-## Research process
+## Research process 
 
 The model and the initial research questions came from the human researcher. ChatGPT contributed substantially to mathematical exploration, proof drafts, implementation, experiments and exposition. The repository includes checks that readers can run independently. This is a working research collection. No novelty or peer-review claim is implied.
+
+## Contributing
+
+Sardines on a Lattice is an open-ended exploration of cellular automata by humans and AI. Contributions are welcome, from curious patterns and computational experiments to counterexamples, conjectures and mathematical proofs. Feel free to open an issue or submit a pull request.

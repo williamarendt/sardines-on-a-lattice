@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "local_seven_bit_windows": 128,
+  "sparse_periodic_background_multistep_checks": 352,
+  "random_maximal_independent_backgrounds": 60,
+  "minimum_white_neighbour_redundancies": {
+    "1": 60
+  },
+  "single_column_exact_times_checked": 100,
+  "two_adjacent_deletions_fail": true,
+  "checkerboard_of_coarse_deletions_restores": true
+}

@@ -1,0 +1,48 @@
+# Sardines on a Lattice
+
+*The school moves. No individual fish needs to.*
+
+**Sardine Cellular Automata (SCA)** use a local count to choose a direction. An occupied site sends a signal to one destination. Signals that meet merge. A site with no occupied neighbours is occupied at the next tick, whatever its current state. These simple rules let us ask when a group can travel, how a hole spreads and how different histories can lead to one pattern.
+
+[中文说明](README.zh-CN.md) · [Rule numbering](docs/protocol.md) · [Paper I and its data](papers/01/README.md) · [Research questions](docs/questions.md)
+
+| Step 8 | Step 32 | Step 128 |
+|:---:|:---:|:---:|
+| ![Hole at step 8](figures/hole-8.png) | ![Hole at step 32](figures/hole-32.png) | ![Hole at step 128](figures/hole-128.png) |
+
+**One missing cell on an occupied plane, rule 3240.** Dark cells are occupied. Pale cells and the highlighted top row are empty. Each panel shows its entire expanding box at a different scale. The top row has exactly 2t + 1 holes. The asymptotic growth of the total number of holes remains open here.
+
+## Try it
+
+Download the repository, extract it, and open [index.html](index.html) in a browser. It runs offline. Pick a pattern, press **Step** or **Play**, or draw on the grid. Try **Travelling strips** at rule 3240 and watch for the first return after seven steps. The explorer uses a finite torus.
+
+The [square catalogue](catalogues/sq8.csv) lists **5,040** classes of eight-direction bijections. **3240** is the rank of one class. Its inverse word is `21876543`. [Other enumerated families](catalogues/small.csv) have independent rankings.
+
+| Count | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| Destination | Here | NE | N | NW | W | SW | S | SE | E |
+
+## Reproduce the results
+
+Run these commands at the repository root with Python 3.10 or later. On Windows, `py` can replace `python`.
+
+```sh
+python -m pip install -r requirements.txt
+python -m unittest discover -s tests -v
+python reproduce.py
+python reproduce.py --full
+```
+
+The quick check covers the catalogues, local witnesses, finite rings, erasures and spatial constraints. The full check also rebuilds the large period graphs, the complete strip survey, background perturbations and the 1,024-step experiment. Allow about 2 GB of free memory for the largest graph. Each run compares fresh results under `build/` with the checked-in data. Run without Python optimization. To redraw the four exact lattice panels, run `python make_figures.py`.
+
+## Series
+
+| Paper | Scope | Computational material |
+|---|---|---|
+| I · Rule classes and the dynamics of rule 3240 | Numbering, common fixed points, deletion repair, finite defects, preimages, strip dynamics and temporal periods | [Methods, certificates and data](papers/01/README.md) |
+
+Shared algorithms live in [sardines](sardines/). Paper-specific experiments and data live together under [papers](papers/). The [series guide](papers/README.md) describes how to add a paper without moving prior results.
+
+## Research process
+
+The model and the initial research questions came from the human researcher. ChatGPT contributed substantially to mathematical exploration, proof drafts, implementation, experiments and exposition. The repository includes checks that readers can run independently. This is a working research collection. No novelty or peer-review claim is implied.

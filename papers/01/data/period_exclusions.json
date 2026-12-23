@@ -1,0 +1,190 @@
+[
+  {
+    "p": 2,
+    "q": 1,
+    "window_bits": 9,
+    "initial_windows": 512,
+    "pruning_rounds": [
+      {
+        "edges": 268,
+        "bad_edges": 76,
+        "removed_edges": 168
+      },
+      {
+        "edges": 100,
+        "bad_edges": 10,
+        "removed_edges": 38
+      },
+      {
+        "edges": 62,
+        "bad_edges": 0,
+        "removed_edges": 12
+      },
+      {
+        "edges": 50,
+        "bad_edges": 0,
+        "removed_edges": 4
+      },
+      {
+        "edges": 46,
+        "bad_edges": 0,
+        "removed_edges": 0
+      }
+    ],
+    "surviving_edges": 46,
+    "surviving_bad_edges": 0,
+    "proved_fix_p_subset_fix_q": true
+  },
+  {
+    "p": 5,
+    "q": 1,
+    "window_bits": 21,
+    "initial_windows": 2097152,
+    "pruning_rounds": [
+      {
+        "edges": 1102673,
+        "bad_edges": 368434,
+        "removed_edges": 776399
+      },
+      {
+        "edges": 326274,
+        "bad_edges": 90271,
+        "removed_edges": 214427
+      },
+      {
+        "edges": 111847,
+        "bad_edges": 30721,
+        "removed_edges": 72096
+      },
+      {
+        "edges": 39751,
+        "bad_edges": 8227,
+        "removed_edges": 23223
+      },
+      {
+        "edges": 16528,
+        "bad_edges": 1672,
+        "removed_edges": 8129
+      },
+      {
+        "edges": 8399,
+        "bad_edges": 421,
+        "removed_edges": 3290
+      },
+      {
+        "edges": 5109,
+        "bad_edges": 126,
+        "removed_edges": 1726
+      },
+      {
+        "edges": 3383,
+        "bad_edges": 45,
+        "removed_edges": 1189
+      },
+      {
+        "edges": 2194,
+        "bad_edges": 4,
+        "removed_edges": 565
+      },
+      {
+        "edges": 1629,
+        "bad_edges": 0,
+        "removed_edges": 86
+      },
+      {
+        "edges": 1543,
+        "bad_edges": 0,
+        "removed_edges": 114
+      },
+      {
+        "edges": 1429,
+        "bad_edges": 0,
+        "removed_edges": 0
+      }
+    ],
+    "surviving_edges": 1429,
+    "surviving_bad_edges": 0,
+    "proved_fix_p_subset_fix_q": true
+  },
+  {
+    "p": 6,
+    "q": 3,
+    "window_bits": 25,
+    "initial_windows": 33554432,
+    "pruning_rounds": [
+      {
+        "edges": 16665991,
+        "bad_edges": 8317521,
+        "removed_edges": 12624122
+      },
+      {
+        "edges": 4041869,
+        "bad_edges": 1971634,
+        "removed_edges": 2919448
+      },
+      {
+        "edges": 1122421,
+        "bad_edges": 416452,
+        "removed_edges": 777244
+      },
+      {
+        "edges": 345177,
+        "bad_edges": 81529,
+        "removed_edges": 206194
+      },
+      {
+        "edges": 138983,
+        "bad_edges": 13926,
+        "removed_edges": 69574
+      },
+      {
+        "edges": 69409,
+        "bad_edges": 1964,
+        "removed_edges": 30151
+      },
+      {
+        "edges": 39258,
+        "bad_edges": 344,
+        "removed_edges": 15736
+      },
+      {
+        "edges": 23522,
+        "bad_edges": 20,
+        "removed_edges": 8427
+      },
+      {
+        "edges": 15095,
+        "bad_edges": 0,
+        "removed_edges": 4830
+      },
+      {
+        "edges": 10265,
+        "bad_edges": 0,
+        "removed_edges": 3520
+      },
+      {
+        "edges": 6745,
+        "bad_edges": 0,
+        "removed_edges": 1718
+      },
+      {
+        "edges": 5027,
+        "bad_edges": 0,
+        "removed_edges": 266
+      },
+      {
+        "edges": 4761,
+        "bad_edges": 0,
+        "removed_edges": 351
+      },
+      {
+        "edges": 4410,
+        "bad_edges": 0,
+        "removed_edges": 0
+      }
+    ],
+    "surviving_edges": 4410,
+    "surviving_bad_edges": 0,
+    "proved_fix_p_subset_fix_q": true
+  }
+]

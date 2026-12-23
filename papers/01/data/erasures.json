@@ -1,0 +1,45 @@
+{
+  "exhaustive_erasure_inputs": 4608,
+  "counts": [
+    {
+      "coarse_rows": 3,
+      "coarse_columns": 3,
+      "one_step_erasure_preimages": 34
+    },
+    {
+      "coarse_rows": 3,
+      "coarse_columns": 4,
+      "one_step_erasure_preimages": 121
+    },
+    {
+      "coarse_rows": 4,
+      "coarse_columns": 4,
+      "one_step_erasure_preimages": 743,
+      "bits_per_original_cell": 0.14901903750841555
+    },
+    {
+      "coarse_rows": 5,
+      "coarse_columns": 5,
+      "one_step_erasure_preimages": 25531,
+      "bits_per_original_cell": 0.1463996242598178
+    },
+    {
+      "coarse_rows": 6,
+      "coarse_columns": 6,
+      "one_step_erasure_preimages": 2406862,
+      "bits_per_original_cell": 0.14721334718783943
+    },
+    {
+      "coarse_rows": 8,
+      "coarse_columns": 8,
+      "one_step_erasure_preimages": 213256442503,
+      "bits_per_original_cell": 0.14700702488263717
+    },
+    {
+      "coarse_rows": 10,
+      "coarse_columns": 10,
+      "one_step_erasure_preimages": 498819827260367617,
+      "bits_per_original_cell": 0.14697824106031562
+    }
+  ]
+}

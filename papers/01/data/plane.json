@@ -1,0 +1,41 @@
+{
+  "rule": "SCA1:SQ8:3240",
+  "status": "passed",
+  "independent_torus_comparisons": 30,
+  "exhaustive_nonempty_3x3_defects": 511,
+  "additional_array_set_comparisons": 100,
+  "initial_single_hole_counts": [
+    1,
+    4,
+    13,
+    26,
+    45,
+    70,
+    103,
+    136,
+    177,
+    226,
+    278
+  ],
+  "finite_3x3_black_seeds": 512,
+  "distinct_one_step_images": 510,
+  "seed_image_multiplicities": {
+    "1": 508,
+    "2": 2
+  },
+  "macro_preimage_choices_verified": 16,
+  "fixed_macro_choices_verified": 16,
+  "white_4x4_reachability_witness_black_count": 9,
+  "travelling_strip_periods_verified": [
+    7,
+    10,
+    13,
+    16,
+    19,
+    22,
+    25,
+    28,
+    31,
+    34
+  ]
+}

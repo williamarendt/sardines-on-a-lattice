@@ -1,0 +1,265 @@
+{
+  "checks": 28504,
+  "graphs": [
+    {
+      "width": 1,
+      "states": 2,
+      "maximum_transient": 0,
+      "maximum_transient_witness_lsb_is_leftmost": 0,
+      "cycle_histogram": {
+        "1": 2
+      },
+      "longest_cycle": [
+        0
+      ],
+      "lex_monotonicity_verified": true
+    },
+    {
+      "width": 2,
+      "states": 4,
+      "maximum_transient": 1,
+      "maximum_transient_witness_lsb_is_leftmost": 0,
+      "cycle_histogram": {
+        "1": 3
+      },
+      "longest_cycle": [
+        1
+      ],
+      "lex_monotonicity_verified": true
+    },
+    {
+      "width": 3,
+      "states": 8,
+      "maximum_transient": 2,
+      "maximum_transient_witness_lsb_is_leftmost": 0,
+      "cycle_histogram": {
+        "1": 5
+      },
+      "longest_cycle": [
+        2
+      ],
+      "lex_monotonicity_verified": true
+    },
+    {
+      "width": 4,
+      "states": 16,
+      "maximum_transient": 3,
+      "maximum_transient_witness_lsb_is_leftmost": 0,
+      "cycle_histogram": {
+        "1": 7
+      },
+      "longest_cycle": [
+        4
+      ],
+      "lex_monotonicity_verified": true
+    },
+    {
+      "width": 5,
+      "states": 32,
+      "maximum_transient": 5,
+      "maximum_transient_witness_lsb_is_leftmost": 0,
+      "cycle_histogram": {
+        "1": 10
+      },
+      "longest_cycle": [
+        9
+      ],
+      "lex_monotonicity_verified": true
+    },
+    {
+      "width": 6,
+      "states": 64,
+      "maximum_transient": 7,
+      "maximum_transient_witness_lsb_is_leftmost": 0,
+      "cycle_histogram": {
+        "1": 14
+      },
+      "longest_cycle": [
+        18
+      ],
+      "lex_monotonicity_verified": true
+    },
+    {
+      "width": 7,
+      "states": 128,
+      "maximum_transient": 7,
+      "maximum_transient_witness_lsb_is_leftmost": 0,
+      "cycle_histogram": {
+        "1": 19
+      },
+      "longest_cycle": [
+        36
+      ],
+      "lex_monotonicity_verified": true
+    },
+    {
+      "width": 8,
+      "states": 256,
+      "maximum_transient": 8,
+      "maximum_transient_witness_lsb_is_leftmost": 0,
+      "cycle_histogram": {
+        "1": 26
+      },
+      "longest_cycle": [
+        73
+      ],
+      "lex_monotonicity_verified": true
+    },
+    {
+      "width": 9,
+      "states": 512,
+      "maximum_transient": 10,
+      "maximum_transient_witness_lsb_is_leftmost": 0,
+      "cycle_histogram": {
+        "1": 35
+      },
+      "longest_cycle": [
+        146
+      ],
+      "lex_monotonicity_verified": true
+    },
+    {
+      "width": 10,
+      "states": 1024,
+      "maximum_transient": 12,
+      "maximum_transient_witness_lsb_is_leftmost": 0,
+      "cycle_histogram": {
+        "1": 47
+      },
+      "longest_cycle": [
+        292
+      ],
+      "lex_monotonicity_verified": true
+    },
+    {
+      "width": 11,
+      "states": 2048,
+      "maximum_transient": 14,
+      "maximum_transient_witness_lsb_is_leftmost": 0,
+      "cycle_histogram": {
+        "1": 63
+      },
+      "longest_cycle": [
+        585
+      ],
+      "lex_monotonicity_verified": true
+    },
+    {
+      "width": 12,
+      "states": 4096,
+      "maximum_transient": 16,
+      "maximum_transient_witness_lsb_is_leftmost": 0,
+      "cycle_histogram": {
+        "1": 84
+      },
+      "longest_cycle": [
+        1170
+      ],
+      "lex_monotonicity_verified": true
+    },
+    {
+      "width": 13,
+      "states": 8192,
+      "maximum_transient": 16,
+      "maximum_transient_witness_lsb_is_leftmost": 0,
+      "cycle_histogram": {
+        "1": 112
+      },
+      "longest_cycle": [
+        2340
+      ],
+      "lex_monotonicity_verified": true
+    },
+    {
+      "width": 14,
+      "states": 16384,
+      "maximum_transient": 18,
+      "maximum_transient_witness_lsb_is_leftmost": 0,
+      "cycle_histogram": {
+        "1": 149
+      },
+      "longest_cycle": [
+        4681
+      ],
+      "lex_monotonicity_verified": true
+    },
+    {
+      "width": 15,
+      "states": 32768,
+      "maximum_transient": 20,
+      "maximum_transient_witness_lsb_is_leftmost": 0,
+      "cycle_histogram": {
+        "1": 198
+      },
+      "longest_cycle": [
+        9362
+      ],
+      "lex_monotonicity_verified": true
+    },
+    {
+      "width": 16,
+      "states": 65536,
+      "maximum_transient": 22,
+      "maximum_transient_witness_lsb_is_leftmost": 0,
+      "cycle_histogram": {
+        "1": 263
+      },
+      "longest_cycle": [
+        18724
+      ],
+      "lex_monotonicity_verified": true
+    },
+    {
+      "width": 17,
+      "states": 131072,
+      "maximum_transient": 22,
+      "maximum_transient_witness_lsb_is_leftmost": 0,
+      "cycle_histogram": {
+        "1": 349
+      },
+      "longest_cycle": [
+        37449
+      ],
+      "lex_monotonicity_verified": true
+    },
+    {
+      "width": 18,
+      "states": 262144,
+      "maximum_transient": 23,
+      "maximum_transient_witness_lsb_is_leftmost": 0,
+      "cycle_histogram": {
+        "1": 463
+      },
+      "longest_cycle": [
+        74898
+      ],
+      "lex_monotonicity_verified": true
+    },
+    {
+      "width": 19,
+      "states": 524288,
+      "maximum_transient": 25,
+      "maximum_transient_witness_lsb_is_leftmost": 0,
+      "cycle_histogram": {
+        "1": 614
+      },
+      "longest_cycle": [
+        149796
+      ],
+      "lex_monotonicity_verified": true
+    },
+    {
+      "width": 20,
+      "states": 1048576,
+      "maximum_transient": 27,
+      "maximum_transient_witness_lsb_is_leftmost": 1048548,
+      "cycle_histogram": {
+        "1": 814
+      },
+      "longest_cycle": [
+        299593
+      ],
+      "lex_monotonicity_verified": true
+    }
+  ]
+}

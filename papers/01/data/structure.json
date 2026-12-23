@@ -1,0 +1,113 @@
+{
+  "status": "passed",
+  "periodic_words_checked": 32736,
+  "primitive_travel_matrix_exponent": 10,
+  "minimum_code_generations": [
+    {
+      "q": 6,
+      "minimum_black_count": 4,
+      "generated_codes": 45
+    },
+    {
+      "q": 9,
+      "minimum_black_count": 9,
+      "generated_codes": 153
+    },
+    {
+      "q": 12,
+      "minimum_black_count": 16,
+      "generated_codes": 477
+    },
+    {
+      "q": 15,
+      "minimum_black_count": 25,
+      "generated_codes": 1449
+    }
+  ],
+  "exhaustive_6x6_weight4_inputs": 58905,
+  "exhaustive_6x6_perfect_codes": 45,
+  "brent_known_cases": [
+    {
+      "name": "all_black",
+      "rule": "SCA1:SQ8:3240",
+      "status": "proved",
+      "shape": [
+        6,
+        6
+      ],
+      "transient_mu": 0,
+      "minimal_period_p": 1,
+      "first_fixed_point_time": 0,
+      "hits_any_fixed_point": true,
+      "evaluations": 2,
+      "method": "Brent with exact full-state comparisons"
+    },
+    {
+      "name": "all_white",
+      "rule": "SCA1:SQ8:3240",
+      "status": "proved",
+      "shape": [
+        6,
+        6
+      ],
+      "transient_mu": 1,
+      "minimal_period_p": 1,
+      "first_fixed_point_time": 1,
+      "hits_any_fixed_point": true,
+      "evaluations": 5,
+      "method": "Brent with exact full-state comparisons"
+    },
+    {
+      "name": "checkerboard",
+      "rule": "SCA1:SQ8:3240",
+      "status": "proved",
+      "shape": [
+        6,
+        6
+      ],
+      "transient_mu": 0,
+      "minimal_period_p": 2,
+      "first_fixed_point_time": null,
+      "hits_any_fixed_point": false,
+      "evaluations": 5,
+      "method": "Brent with exact full-state comparisons"
+    },
+    {
+      "name": "strip_period7",
+      "rule": "SCA1:SQ8:3240",
+      "status": "proved",
+      "shape": [
+        6,
+        7
+      ],
+      "transient_mu": 0,
+      "minimal_period_p": 7,
+      "first_fixed_point_time": null,
+      "hits_any_fixed_point": false,
+      "evaluations": 21,
+      "method": "Brent with exact full-state comparisons"
+    },
+    {
+      "name": "seed_A_5x5",
+      "rule": "SCA1:SQ8:3240",
+      "status": "proved",
+      "shape": [
+        5,
+        5
+      ],
+      "transient_mu": 277,
+      "minimal_period_p": 5,
+      "first_fixed_point_time": null,
+      "hits_any_fixed_point": false,
+      "evaluations": 1075,
+      "method": "Brent with exact full-state comparisons"
+    }
+  ],
+  "brent_budget_exhaustion_test": "passed",
+  "mixed_state_random_checks": 98,
+  "sources": {
+    "perfect_code_classification": "https://arxiv.org/abs/1512.05908",
+    "symbolic_dynamics": "https://s-schmieding.github.io/SDnotes.pdf",
+    "brent": "https://maths-people.anu.edu.au/~brent/pd/rpb051i.pdf"
+  }
+}

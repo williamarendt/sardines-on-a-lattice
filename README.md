@@ -4,7 +4,7 @@
 
 **Sardine Cellular Automata (SCA)** use a local count to choose a direction. An occupied site sends a signal to one destination. Signals that meet merge. A site with no occupied neighbours is occupied at the next tick, whatever its current state. These simple rules let us ask when a group can travel, how a hole spreads and how different histories can lead to one pattern.
 
-[中文说明](README.zh-CN.md) · [Rule numbering](docs/protocol.md) · [Paper I and its data](papers/01/README.md) · [Research questions](docs/questions.md)
+[中文说明](README.zh-CN.md) · [Rule numbering](docs/protocol.md) · [Paper I and its data](papers/01/README.md) · [Paper II and its data](papers/02/README.md) · [Research questions](docs/questions.md)
 
 | Step 8 | Step 32 | Step 128 |
 |:---:|:---:|:---:|
@@ -15,6 +15,8 @@
 ## Try it
 
 Download the repository, extract it, and open [index.html](index.html) in a browser. It runs offline. Pick a pattern, press **Step** or **Play**, or draw on the grid. Try **Travelling strips** at rule 3240 and watch for the first return after seven steps. The explorer uses a finite torus.
+
+For Paper II open [channel.html](channel.html) locally. Compare the same 19 cells on a ring and between three types of walls, or watch the two periodic tails meet on the infinite line. Select **English** to change languages.
 
 The [square catalogue](catalogues/sq8.csv) lists **5,040** classes of eight-direction bijections. **3240** is the rank of one class. Its inverse word is `21876543`. [Other enumerated families](catalogues/small.csv) have independent rankings.
 
@@ -35,11 +37,14 @@ python reproduce.py --full
 
 The quick check covers the catalogues, local witnesses, finite rings, erasures and spatial constraints. The full check also rebuilds the large period graphs, the complete strip survey, background perturbations and the 1,024-step experiment. Allow about 2 GB of free memory for the largest graph. Each run compares fresh results under `build/` with the checked-in data. Run without Python optimization. To redraw the four exact lattice panels, run `python make_figures.py`.
 
+For Paper II run `python papers/02/reproduce.py --independent` and `python papers/02/figures.py`. See the [verification notes](papers/02/README.md).
+
 ## Series
 
 | Paper | Scope | Computational material |
 |---|---|---|
 | I · Rule classes and the dynamics of rule 3240 | Numbering, common fixed points, deletion repair, finite defects, preimages, strip dynamics and temporal periods | [Methods, certificates and data](papers/01/README.md) |
+| II · Life in a Narrow Channel | Fixed basins, least time periods, the 12-step interface and settling times under three walls | [Methods, graphs and data](papers/02/README.md) |
 
 Shared algorithms live in [sardines](sardines/). Paper-specific experiments and data live together under [papers](papers/). The [series guide](papers/README.md) describes how to add a paper without moving prior results.
 

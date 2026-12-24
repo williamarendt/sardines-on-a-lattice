@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Life in a Narrow Channel · Sardines on a Lattice II</title>
+<style>
+:root{--ink:#103947;--muted:#506a70;--sea:#006760;--water:#e4eff0;--foam:#d4e9e5;--rust:#a84428;--edge:#cbdad7;--paper:#fffefa;--bg:#f4f6f1;font:15px/1.55 system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--bg);font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}
+body{margin:0}
+button,select,input{color:inherit;font:inherit;min-width:0;accent-color:var(--sea)}
+button,select,input:not([type=range],[type=checkbox]){border:1px solid #b6cbc8;border-radius:7px;background:white;padding:7px 10px}
+button,select{cursor:pointer;transition:background-color .15s,border-color .15s}
+button{font-weight:570}
+button:hover,select:hover{border-color:var(--sea);background:#edf6f2}
+button:disabled{opacity:.46;cursor:default}
+button.primary{background:var(--sea);color:white;border-color:var(--sea)}
+button.primary:hover{background:#084f4b}
+button:focus-visible,select:focus-visible,input:focus-visible,canvas:focus-visible,summary:focus-visible{outline:3px solid #d97745;outline-offset:3px}
+header,main,footer{max-width:1276px;padding:0 clamp(12px,3.7vw,56px);margin:auto}
+header{padding-top:22px;padding-bottom:18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.kicker{font-size:11px;font-weight:750;letter-spacing:.18em;color:var(--rust);text-transform:uppercase}
+h1,h2,h3,p{margin:0}
+h1{font:600 clamp(29px,4vw,48px)/1.15 Georgia,"Times New Roman",serif;letter-spacing:-.035em;margin:6px 0}
+header p{font-size:14px;color:var(--muted)}
+.brand{display:flex;align-items:center;gap:10px}
+#lang{font-size:13px;padding:5px 13px}
+.card,.band{background:var(--paper);border:1px solid var(--edge);border-radius:13px;min-width:0}
+.card{padding:18px}
+.band{padding:12px;display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-bottom:14px;background:var(--ink);border-color:var(--ink)}
+.band span{font-weight:650;color:#c6e6de;margin:0 8px 0 4px;font-size:13px}
+.band button{border-radius:19px;color:#f9fffe;background:transparent;border:1px solid #57737a;font-size:13px;padding:5px 12px}
+.band button:hover,.band button.sel{background:#d6ebe3;color:var(--ink);border-color:#d6ebe3}
+.grid{display:grid;grid-template-columns:minmax(258px,27%) 1fr;gap:14px}
+aside{display:flex;flex-direction:column;gap:12px}
+section{min-width:0}
+h2{font-size:17px;line-height:1.4;font-weight:730}
+h3,label.l{display:block;font-weight:680;font-size:13px;line-height:1.5;margin-bottom:5px;color:#244f59}
+label.switch{display:flex;align-items:center;gap:5px;font-size:13px;cursor:pointer}
+input[type=checkbox]{width:15px;height:15px;margin:0 3px 0 0}
+.small{font-size:13px;color:var(--muted);line-height:1.58}
+select{font-size:14px;width:100%;text-overflow:ellipsis}
+hr{margin:1px 0;border:0;border-top:1px solid var(--edge)}
+.flex,.between,.buttons,.timeline{display:flex;gap:8px;align-items:center}
+.between{justify-content:space-between;flex-wrap:wrap}
+.flex input[type=range],.timeline input{flex:1;width:36px}
+#width{width:68px;padding:5px}
+#word{font:14px/1.6 ui-monospace,Consolas,monospace;width:100%;letter-spacing:.04em}
+#apply{font-size:13px;flex-shrink:0;padding:8px}
+#err{color:var(--rust);font-size:13px}
+.buttons{gap:6px;flex-wrap:wrap}
+.buttons button{flex:1;padding:6px;font-size:13px;white-space:nowrap}
+.buttons select{width:auto;font-size:13px;padding:6px}
+#ruleInfo,#boundInfo{margin-top:6px}
+#ruleInfo{color:var(--sea)}
+#seed{width:100%;height:33px;cursor:crosshair;touch-action:none;display:block;margin:5px 0}
+#chart{width:100%;height:clamp(282px,36vh,400px);cursor:crosshair;display:block;margin:8px 0}
+.top{align-items:flex-start}
+.readouts{display:flex;flex-wrap:wrap;gap:7px 25px;margin:10px 0 2px;padding:9px 0;border:solid var(--edge);border-width:1px 0}
+.readouts div{display:flex;align-items:baseline;gap:7px}
+.readouts span{font-size:12px;color:var(--muted)}
+.readouts b{font:600 20px Georgia,serif;color:var(--ink)}
+.readouts b#now{color:var(--rust)}
+#result{font-size:14px;font-weight:650;color:var(--sea)}
+#location{font:12px ui-monospace,monospace;min-height:19px}
+#horizon{width:auto;font-size:12px;padding:4px 7px}
+.caption{font-size:12px;color:var(--muted);line-height:1.45}
+.legend{display:flex;align-items:center;gap:13px;flex-wrap:wrap}
+.legend i{width:10px;height:10px;display:inline-block;border-radius:2px;margin-right:5px}
+.control{display:flex;gap:9px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:12px}
+.control .buttons{flex-wrap:nowrap}
+#play{min-width:78px}
+#jump{font-size:13px;padding:6px 10px;color:var(--sea)}
+.timeline{margin-top:9px;font-size:13px;color:var(--muted)}
+#message{background:#edf5f1;padding:9px 12px;border-radius:7px;margin-top:9px;color:#224c50;line-height:1.55;font-size:13px}
+.comparison{margin-top:14px}
+.mini{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin-top:13px}
+.mini button{padding:11px;text-align:left;display:flex;flex-direction:column;gap:6px;min-width:0}
+.mini button[aria-pressed=true]{border-color:var(--sea);box-shadow:inset 0 0 0 1px var(--sea);background:#f1f8f5}
+.mini canvas{width:100%;height:112px;display:block}
+.mini strong{font-size:14px;color:var(--sea)}
+.mini b{font-weight:670;font-size:14px}
+details{margin-top:14px}
+summary{cursor:pointer;font-weight:670}
+details p{margin:10px 0}
+footer{font:13px/1.5 Georgia,serif;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted);padding-top:20px;padding-bottom:25px}
+#mirrorWrap{margin-top:7px}
+aside button{font-size:13px}
+#save{align-self:flex-start}
+#meta{min-height:19px}
+@media(max-width:940px){.card{padding:14px}.band{gap:5px}.grid{grid-template-columns:240px 1fr}.readouts{gap:4px 16px}.brand svg{display:none}.mini{grid-template-columns:repeat(2,1fr)}.control .buttons{gap:4px}}
+@media(max-width:740px){header{padding-top:16px;position:relative;padding-bottom:12px}.brand{position:absolute;right:13px;top:10px}h1{margin-top:12px}.kicker{letter-spacing:.1em;font-size:10px}.grid{grid-template-columns:1fr}.band{padding:9px}.band button{font-size:12px;padding:4px 9px}.band span{display:none}aside.card{display:grid;grid-template-columns:1fr 1fr;gap:9px 12px}aside h2,aside hr{display:none}.span2{grid-column:1/-1}.emptyOnSmall{display:none}.small{font-size:12px}select{font-size:13px;padding:6px 5px}#boundInfo,#ruleInfo{font-size:12px}#word{font-size:13px}#width{width:63px}#chart{height:290px}.readouts b{font-size:18px}.readouts{gap:6px 13px}.mini{gap:7px}.mini button{padding:8px}.mini strong,.mini b{font-size:13px}.comparison .between{gap:5px}.card{padding:12px}.control{gap:6px}.control .buttons{flex-wrap:wrap}#meta{min-height:0}.legend{gap:8px}}
+@media(max-width:390px){h1{font-size:26px}.kicker{letter-spacing:0}.brand{right:10px}.card{padding:10px}#lang{font-size:12px;padding:3px 6px}.readouts span{font-size:11px}.buttons button{font-size:12px}.control .buttons select{max-width:93px}}
+#flips{width:100%;height:76px;display:block;cursor:crosshair;margin:10px 0 4px}
+#flipSpot{color:var(--rust);font-weight:650}
+#flipStory{margin-top:7px}
+#flipSlider{flex:1;max-width:240px}
+</style>
+</head>
+<body>
+<header>
+<div>
+<div class="kicker">Sardines on a Lattice &nbsp; / &nbsp; Paper II</div>
+<h1>Life in a Narrow Channel</h1>
+<p data-en="One row of cells. What changes when we cut the ring?">狭窄水道中的生命 · 把环剪开，鱼群还能游多久？</p>
+</div>
+<div class="brand">
+<svg width="108" height="50" viewBox="0 0 108 50" aria-hidden="true"><defs><path id="fish" d="M0 0 Q12 -11 29 -2 L39 -8 36 0 39 8 29 2 Q12 11 0 0 M8 0 a1.4 1.4 0 1 0 2.8 0 a1.4 1.4 0 1 0 -2.8 0" fill-rule="evenodd"/></defs><use href="#fish" x="5" y="23" fill="#103947"/><use href="#fish" x="47" y="10" fill="#00766b"/><use href="#fish" x="59" y="35" fill="#a84428"/></svg>
+<button id="lang" lang="en">English</button></div></header>
+<main>
+<nav class="band" aria-label="Experiments" id="examples"><span data-en="Experiments">论文实验</span></nav>
+<div class="grid">
+<aside class="card">
+<h2 data-en="Channel settings">水道设置</h2>
+<div>
+<label class="l" for="rule" data-en="Direction table">方向表</label>
+<select id="rule"><option value="G" data-en="G · Bijective">G · 双射</option><option value="U" data-en="U · Constant">U · 常向</option></select>
+<div id="ruleInfo" class="small"></div>
+<label id="mirrorWrap" class="switch"><input type="checkbox" id="mirror"><span data-en="Reverse directions">方向表镜像</span></label>
+</div>
+<div>
+<label class="l" for="wall" data-en="Boundary">地图边界</label>
+<select id="wall">
+<option value="P" data-en="Ring · P">首尾相接 · P</option>
+<option value="A0" data-en="Absorb · A0">吸收 · A0</option>
+<option value="ST0" data-en="Retain · ST0">停留 · ST0</option>
+<option value="R0C" data-en="Reflect · R0C">反射 · R0C</option>
+<option value="L0" data-en="Line · empty exterior">直线 · 外侧初始空</option>
+<option value="L1" data-en="Line · full exterior">直线 · 外侧初始满</option>
+<option value="LR" data-en="Line · periodic tails">直线 · 双周期尾部</option>
+</select>
+<p class="small" id="boundInfo"></p>
+</div>
+<div class="span2">
+<label class="l" for="width" id="sizeLabel">格数</label>
+<div class="flex"><input type="range" id="length" min="3" max="256" aria-label="Number of sites"><input id="width" type="number" step="1" min="3" max="256"></div>
+</div>
+<hr class="span2">
+<div class="span2">
+<div class="between"><label class="l" for="word" data-en="Initial word">初态</label><span class="caption" data-en="Click or drag to edit">点击或拖动改格子</span></div>
+<canvas id="seed" aria-label="Editable initial strip"></canvas>
+<div class="flex"><input id="word" spellcheck="false" autocomplete="off" inputmode="numeric" aria-label="Binary word"><button id="apply" data-en="Apply">应用</button></div>
+<div role="alert" id="err"></div>
+<div class="buttons" style="margin-top:8px"><button id="empty" data-en="Empty">全空</button><button id="full" data-en="Full">全满</button><button id="random" data-en="Random">随机</button><button id="flip" data-en="Flip">左右翻转</button></div>
+</div>
+<div class="span2 between"><label class="switch"><input type="checkbox" id="mark" checked><span data-en="Highlight pair or seam">标出相邻对或界面</span></label></div>
+<div class="span2 emptyOnSmall small" data-en="Count zero always fills a cell. Signals that meet merge. Time runs down the diagram.">邻居数为零时，下一步该格必被占据。多个信号同时到达会合并。图中时间向下。 </div>
+</aside>
+<section class="card" aria-label="Space-time diagram">
+<div class="between top"><h2 data-en="Space–time diagram">时空图</h2><div role="status" id="result"></div></div>
+<div class="readouts"><div><span data-en="Time">时刻</span><b id="now">0</b></div><div><span data-en="Occupied">占据</span><b id="pop"></b></div><div><span data-en="Density">密度</span><b id="density"></b></div><div><span id="jLabel">J</span><b id="jValue"></b></div></div>
+<div class="between"><div class="caption" id="location"></div><select id="horizon" aria-label="Rows in diagram"><option value="13" data-en="13 rows">13 行</option><option value="27" selected data-en="27 rows">27 行</option><option value="46" data-en="46 rows">46 行</option><option value="96" data-en="96 rows">96 行</option><option value="0" data-en="All steps">全部步数</option></select></div>
+<canvas id="chart" aria-label="Space-time. Click a row or use the arrow keys to move." tabindex="0"></canvas>
+<div class="between caption">
+<div class="legend"><span><i style="background:#103947"></i><span data-en="Occupied">占据</span></span><span><i style="background:#e4eff0"></i><span data-en="Empty">空格</span></span><span id="extra"></span></div>
+<span data-en="Click a row to jump">点击任一行跳转</span>
+</div>
+<div class="control">
+<div class="buttons"><button id="reset" data-en="Reset">归零</button><button id="prev" aria-label="Previous step">−1</button><button id="play" class="primary">▶ 播放</button><button id="next" aria-label="Next step">+1</button><select id="speed" aria-label="Speed"><option value="1">1×</option><option value="3">3×</option><option value="8" selected>8×</option><option value="24">24×</option><option value="60">60×</option></select></div>
+<button id="jump"></button>
+</div>
+<div class="timeline"><span>0</span><input id="scrub" type="range" min="0" max="96" value="0" aria-label="Time"><span id="limit"></span></div>
+<p id="message"></p>
+</section></div>
+<section class="card comparison">
+<div class="between"><h2 data-en="One seed, four boundaries">同一个初态，四种边界</h2><span class="small" id="meta"></span></div>
+<div class="mini" id="compare"></div>
+</section>
+<section class="card comparison">
+<div class="between"><h2 data-en="Does every site change?">每个格子都会变化吗？</h2><span id="flipRange" class="small"></span></div>
+<canvas id="flips" aria-label="Number of changes by site"></canvas>
+<div class="between"><span id="flipSpot" class="small"></span><input type="range" min="1" value="1" max="19" id="flipSlider" aria-label="Inspect site"><span class="small" id="flipStats"></span></div>
+<p id="flipStory" class="small"></p></section>
+<details class="card"><summary data-en="Reading the diagrams and the limits of the simulation">读图方法与模拟范围</summary>
+<p data-en="Each column is a site and each row is one tick. The orange pointer marks the selected row. The preview below each boundary shows times 0–26. Click it to use that boundary.">每列是一个格子，每行是一个时刻。橙色指针标出当前行。四幅对照图均显示第 0 至 26 步，点击即可切换边界。</p>
+<p data-en="For intervals, J is the last site of the rightmost adjacent pair, numbered from 1. J is zero if there is no pair. It cannot increase after time 1. Mirroring reverses the numbering. Rings have no preferred cut.">有限区间里，J 是最靠右一对相邻占据格的右端位置，从 1 开始编号。没有相邻对时记为 0。从第 1 步起 J 不会增加。镜像时编号方向反转。环上不指定这个端点。</p>
+<p data-en="For a finite map, μ is the first time on the eventual orbit and p is its least period. We compare entire states for up to 4,096 steps. A fixed state has p = 1. A limit without a repeat leaves the result unknown. The compressed view may sample rows.">有限地图上，μ 为首次进入周期的时刻，p 为最小时间周期。至多检查 4096 步，每次比较完整状态。固定态的 p 为 1。到上限仍未重复时，周期未知。压缩显示时可能抽取部分行。</p>
+<p data-en="The infinite line shows only a window. Initially empty or full surroundings evolve too. We pad by 384 cells on both sides, then discard two sites per side per tick. The 192 steps are exact. A repeated window does not establish a global period. The interface preset uses the two words in Section 5.1. Editing it can destroy periodicity.">无限直线仅显示一个窗口。初始外侧的空格或满格也会演化。两端各预留 384 格，每步在两端各裁去 2 格，精确显示 192 步。窗口重复不能证明全局周期。界面预设采用论文第 5.1 节的两段周期词，编辑初态后可能失去周期性。</p>
+<button id="save" data-en="Save visible diagram as PNG">保存当前时空图为 PNG</button></details>
+</main>
+<footer><span>Enyan Li · Sardines on a Lattice II</span><span data-en="Self-contained · Works offline">单文件演示 · 可离线运行</span></footer>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+const L=(zh,en)=>english?en:zh;
+let english=false;
+document.querySelectorAll('[data-en]').forEach(e=>e.dataset.zh=e.textContent);
+const tails={"left": "110001011101100101101011110110110001010111001011010110110110110001010011010110111100011100110011110110010101101100111001110110110110010101011001110100110110110110010011", "centre": "1100111", "right": "010011110010110010110110110010111101100101100010111000111011"};
+const mod=(x,m)=>(x%m+m)%m;
+const waves=tails.left.slice(-84)+tails.centre+(tails.right+tails.right).slice(0,84);
+const presets=[
+ ['19 格断环','Cut the ring · 19','1110011100110011000','G','P',27],
+ ['七步行波','Seven-step wave','1100110','G','P',13],
+ ['五格十步','5 sites, 10 ticks','11001','G','P',13],
+ ['60 格周期','60 sites',tails.right,'G','P',13],
+ ['168 格周期','168 sites',tails.left,'G','P',13],
+ ['两海相接','The interface',waves,'G','LR',13],
+ ['45 步停下','45 to rest','0'.repeat(22),'G','R0C',46],
+ ['奇偶与墙','Parity','0'.repeat(9),'U','A0',13],
+ ['一处空缺','One vacancy','1'.repeat(15)+'0'+'1'.repeat(15),'G','L1',27]
+];
+const names={P:['周期环','Ring'],A0:['吸收','Absorb'],ST0:['停留','Retain'],R0C:['反射','Reflect'],L0:['直线 · 空','Line · empty'],L1:['直线 · 满','Line · full'],LR:['直线 · 界面','Line · seam']};
+const finite=['P','A0','ST0','R0C'];
+const palette={ink:'#103947',pale:'#e4eff0',rust:'#c44f2d',glow:'#fde2ce',green:'#008876',text:'#506a70'};
+let seed=presets[0][2],preset=0,clock=0,timer=null,states={},active,view={},drag=null;
+const mode=()=>el('wall').value, rule=()=>el('rule').value,rev=()=>el('mirror').checked;
+const line=()=>mode().startsWith('L');
+const interval=()=>mode()!=='P'&&!line();
+const minN=()=>mode()==='P'?3:mode()==='LR'?7:2;
+const reverse=s=>s.split('').reverse().join('');
+function tick(a,r,b,mirror=false){
+ const n=a.length, wrap=b==='P', y=new Uint8Array(n), sign=mirror?-1:1;
+ for(let i=0;i<n;i++){
+  const k=(i?a[i-1]:wrap?a[n-1]:0)+(i+1<n?a[i+1]:wrap?a[0]:0);
+  if(k===0){y[i]=1;continue}
+  if(!a[i])continue;
+  let j=i+sign*(r==='G'&&k===2?1:-1);
+  if(j<0||j>=n){
+   if(wrap) j=mod(j,n);
+   else if(b==='A0')continue;
+   else if(b==='ST0')j=i;
+   else j=2*i-j;
+  }
+  y[j]=1;
+ }
+ return y;
+}
+function simulate(s,r,b,mir){
+ let a=Uint8Array.from(s,Number);
+ if(!b.startsWith('L')){
+  const data=[a],seen=new Map([[s,0]]);
+  for(let t=1;t<=4096;t++){
+   a=tick(a,r,b,mir);
+   const key=a.join('');
+   if(seen.has(key)){
+    const mu=seen.get(key),p=t-mu;
+    return {data,mu,p,end:Math.max(48,t),get:k=>data[k<t?k:mu+(k-mu)%p]};
+   }
+   data.push(a);seen.set(key,t);
+  }
+  return {data,end:4096,get:k=>data[k]};
+ }
+ const h=192,n=s.length,pad=2*h,c=Math.floor((n-7)/2),data=[];
+ a=new Uint8Array(n+2*pad);
+ for(let i=-pad;i<n+pad;i++){
+  a[i+pad]=i>=0&&i<n?Number(s[i]):b==='LR'?
+   Number(i<0?tails.left[mod(i-c,168)]:tails.right[mod(i-c-7,60)]):+(b==='L1');
+ }
+ for(let t=0;t<=h;t++){
+  const offset=2*(h-t);
+  data.push(a.slice(offset,offset+n));
+  if(t<h)a=tick(a,r,'A0',mir).slice(2,-2);
+ }
+ return {data,end:h,get:k=>data[k]};
+}
+function frontier(a,mir){
+ for(let j=a.length-1;j>0;j--){
+  if(mir?a[a.length-1-j]&&a[a.length-j]:a[j]&&a[j-1])return j+1;
+ }
+ return 0;
+}
+function exactSeam(){return mode()==='LR'&&rule()==='G'&&!rev()&&seed===waves}
+function result(v,mini=false){
+ if(!v)return L('环至少需要 3 格','Need ≥ 3 sites');
+ if(v.p===1)return L('第 '+v.mu+' 步静止','Fixed at t = '+v.mu);
+ if(v.p)return (v.mu||!mini?'μ = '+v.mu+'  ·  ':'')+'p = '+v.p;
+ if(v.end===192)return exactSeam()?L('全局周期 12 · 论文定理 5.1','Global p = 12 · Theorem 5.1'):L('无限直线 · 精确窗口','Line · exact window');
+ return L('4096 步内未重复','No repeat by 4,096');
+}
+
+function context(canvas){
+ const rect=canvas.getBoundingClientRect(),w=rect.width,h=rect.height;
+ const d=Math.max(1,Math.min(3,window.devicePixelRatio||1));
+ const ctx=canvas.getContext('2d');
+ if(canvas.width!==Math.round(w*d))canvas.width=Math.round(w*d);
+ if(canvas.height!==Math.round(h*d))canvas.height=Math.round(h*d);
+ ctx.setTransform(canvas.width/w,0,0,canvas.height/h,0,0);
+ ctx.fillStyle='#fffefa';ctx.fillRect(0,0,w,h);
+ return {ctx,w,h};
+}
+function row(ctx,a,x,y,w,h,marker=-1,join=false,green=false){
+ const dx=w/a.length,space=dx>6&&h>5?1:0;
+ const mid=Math.floor((a.length-7)/2);
+ for(let i=0;i<a.length;i++){
+  const selected=join&&i>=mid&&i<mid+7;
+  ctx.fillStyle=selected||i===marker?(a[i]?palette.rust:palette.glow):a[i]?(green?palette.green:palette.ink):palette.pale;
+  const l=x+i*dx;
+  ctx.fillRect(l,y,dx-space+(space?0:.35),h-space+(space?0:.25));
+ }
+}
+function seedChart(){
+ const {ctx,w,h}=context(el('seed')),a=Uint8Array.from(seed,Number);
+ row(ctx,a,0,0,w,h);
+ if(w/seed.length>16){
+  ctx.font='12px ui-monospace, monospace';ctx.textBaseline='middle';ctx.textAlign='center';
+  a.forEach((bit,i)=>{ctx.fillStyle=bit?'#fff':palette.text;ctx.fillText(bit,(i+.5)*w/a.length,h/2)});
+ }
+}
+function miniCharts(){
+ for(const b of finite){
+  const card=el('mini'+b),v=states[b];
+  card.disabled=!v;card.setAttribute('aria-pressed',mode()===b);
+  card.querySelector('b').textContent=L(...names[b])+' · '+b;
+  card.querySelector('strong').textContent=result(v,true);
+  const {ctx,w,h}=context(card.querySelector('canvas'));
+  if(v)for(let t=0;t<27;t++)row(ctx,v.get(t),0,t*h/27,w,h/27,-1,false,t===v.mu&&v.p===1);
+ }
+}
+function chart(){
+ if(!active)return;
+ const a=active.get(clock),n=seed.length,occ=a.reduce((s,v)=>s+v,0);
+ el('now').textContent=clock;el('scrub').value=clock;
+ el('pop').textContent=occ+' / '+n;el('density').textContent=(100*occ/n).toFixed(1)+'%';
+ el('jLabel').textContent=interval()?(rev()?'J′':'J'):L('格数','Sites');
+ el('jValue').textContent=interval()?frontier(a,rev()):n;
+ el('prev').disabled=clock===0;el('next').disabled=clock>=active.end;
+ const {ctx,w,h}=context(el('chart'));
+ const x=43,y=5,width=w-x-7,height=h-10;
+ const count=Math.min(active.end+1,+el('horizon').value||active.end+1);
+ const start=Math.min(Math.max(0,clock-count+1),active.end+1-count);
+ const dh=height/count,selected=el('mark').checked;
+ view={x,y,width,height,count,start,dh};
+ const sample=Math.min(count,Math.ceil(height*1.5));
+ for(let k=0;k<sample;k++){
+  let t=start+Math.round(k*(count-1)/Math.max(1,sample-1));
+  const s=active.get(t),j=interval()&&selected?frontier(s,rev()):0;
+  row(ctx,s,x,y+k*height/sample,width,height/sample,j?(rev()?n-j:j-1):-1,mode()==='LR'&&selected,t===active.mu&&active.p===1);
+ }
+ const cy=y+dh*(clock-start+.5),stride=Math.max(1,Math.ceil(23/dh));
+ ctx.textAlign='right';ctx.textBaseline='middle';ctx.font='11px ui-monospace, monospace';
+ ctx.fillStyle=palette.text;
+ for(let i=0;i<count;i++){
+  const t=start+i,pos=y+dh*(i+.5);
+  if(Math.abs(pos-cy)<16)continue;
+  if((t%stride===0&&i*dh<height-20)||i===count-1)ctx.fillText(t,32,pos);
+ }
+ if(dh<.8)row(ctx,a,x,cy-.5,width,1);
+ ctx.strokeStyle=palette.rust;ctx.lineWidth=1.5;
+ ctx.strokeRect(x-2,cy-Math.max(1,dh/2)-.5,width+3,Math.max(2,dh)+.4);
+ ctx.fillStyle=palette.rust;ctx.beginPath();ctx.moveTo(34,cy-4);ctx.lineTo(41,cy);ctx.lineTo(34,cy+4);ctx.fill();
+ ctx.font='bold 11px ui-monospace, monospace';ctx.fillText(clock,31,Math.min(h-6,Math.max(6,cy)));
+ el('location').textContent='t = '+start+' … '+(start+count-1)+(sample<count?L(' · 抽样',' · sampled'):'')+'    /    '+L('格','x')+' 1 … '+n;
+}
+function buttons(){
+ el('play').textContent=timer?L('Ⅱ 暂停','Ⅱ Pause'):L('▶ 播放','▶ Play');
+ document.querySelectorAll('#examples button').forEach((b,i)=>{
+  b.textContent=L(...presets[i].slice(0,2));b.classList.toggle('sel',preset===i);b.setAttribute('aria-pressed',preset===i);
+ });
+}
+function describe(){
+ const b=mode(),dir=rev()?'→':'←',other=rev()?'←':'→';
+ el('ruleInfo').textContent=L('邻居数','Count')+'   0 '+L('占据','fill')+'  /  1 '+dir+'  /  2 '+(rule()==='U'?dir:other);
+ el('sizeLabel').textContent=(line()?L('可见格数','Visible sites'):L('格数','Sites'))+'  ·  '+minN()+' – 256';
+ const d={
+ P:['两端相邻，计数和信号均绕回。','Signals and neighbour counts wrap around.'],
+ A0:['外侧计为空，出界信号消失。','Outside counts as empty. Escaping signals vanish.'],
+ ST0:['外侧计为空，出界信号留在原格。','Outside counts as empty. Escaping signals stay at their source.'],
+ R0C:['外侧计为空，出界信号反向走一格。','Outside counts as empty. Escaping signals take the opposite step.'],
+ L0:['窗口外初始全空，第一步也会出生。','The exterior starts empty and can fill at the first tick.'],
+ L1:['窗口外初始全满，与窗口内同步演化。','The exterior starts full and evolves with the window.'],
+ LR:['左侧重复 168 格的 L，右侧重复 60 格的 R。','The left tail repeats L (168), the right tail repeats R (60).']
+ };
+ el('boundInfo').textContent=L(...d[b]);
+ el('result').textContent=result(active);
+ el('meta').textContent=L('第 0–26 步 · 点击图卡切换','Steps 0–26 · Select a panel to switch');
+ const m=el('message');
+ if(exactSeam()) m.textContent=L('看第 0 行和第 12 行。两侧按不同的空间周期重复，中间七格的界面原地复现。选“周期环”会额外制造一个反向接缝。','Compare rows 0 and 12. The two tails have different spatial periods and the seven-site seam returns in place. Closing the window into a ring adds a reverse join.');
+ else if(b==='P'&&rule()==='G'&&!rev()&&seed===waves)m.textContent=L('把界面截取的 175 格接成环后，多出一道反向接缝。先演化 841 步，才进入一个 770 步的周期。','Closing the 175-site window adds a reverse seam. The orbit has 841 transient steps and then repeats every 770 ticks.');
+ else if(b==='L1'&&seed===presets[8][2]&&!rev())m.textContent=rule()==='G'?L('初始满背景中只有一处空缺。波前每步向右推进两格，后方留下交替排列。切换到 U 看另一种极限。','One vacancy sends a front two sites right per step and leaves an alternating wake. Switch to U to see a different limit.'):L('同一个空缺在 U 下每步左移一格。每个固定位置最终都会被占据，无限直线上的空缺却一直存在。','Under U the vacancy travels left one site per tick. Every fixed position ends up occupied, but the vacancy still exists.');
+ else if(line()) m.textContent=L('窗口之外也在演化。这里保留了每一步所需的完整邻域，显示范围内的 192 步都是精确的。','The surroundings evolve too. Each displayed cell uses its entire causal neighbourhood for all 192 ticks.');
+ else if(seed===presets[0][2]&&rule()==='G'&&!rev())m.textContent=L('环上第 43 步是初态向右平移 12 格，第 817 步才回到原位。把环剪开，三种墙分别让它在 22、21、21 步静止。','At tick 43 the ring has shifted right 12 sites. Its first exact return is at 817. The three walls bring the same seed to rest at 22, 21 and 21.');
+ else if(interval()&&rule()==='U')m.textContent=L('全空初态达到最慢收敛时间。长度每增加一格，留意奇偶性怎样改变三种墙的结果。','The empty seed maximizes settling time. Add one site to see how parity affects each wall.');
+ else if(interval())m.textContent=L('从第 1 步起，相邻对的端点 J 只能停留或回退。即使 J 不再变化，其他格子也可能还在变化。','From tick 1, the last pair can pause or retreat. Other sites can still change after J stops moving.');
+ else if(active.p===12)m.textContent=L('这里每 12 步复原一次。G 规则下，环上这类状态的最小空间周期只能是 60 或 168。','The row returns every 12 ticks. Under G, its least spatial period on a ring must be 60 or 168.');
+ else if(active.p===1)m.textContent=L('绿色标出首次静止的时刻。环上能到达固定态的初态至多只需要一步。','Green marks the first fixed row. On rings a seed that settles does so in at most one tick.');
+ else if(!active.p)m.textContent=L('已逐格比较前 4096 步，尚未见到重复。可以换一个更短的环。','There is no repeated full state within 4,096 ticks. Try a shorter ring.');
+ else m.textContent=L('μ 是首次进入周期的时刻，p 是按原坐标比较得到的最小时间周期。尝试把同一个初态放到下方的三种墙之间。','μ is the first tick on the cycle. p is the least period at fixed coordinates. Try putting the same seed between the walls below.');
+ el('extra').textContent=el('mark').checked&&(interval()||b==='LR')?(b==='LR'?L('橙带 · 接缝位置','Orange · seam sites'):L('橙格 · J','Orange · J')):active.p===1?L('绿色 · 首次静止','Green · first fixed row'):'';
+ el('jump').textContent=exactSeam()?L('看第 12 步','Jump to 12'):line()||!active.p?L('看最后一步','Last step'):active.p===1?L('看静止时刻','First fixed row'):L('看首次重复','First repeat');
+ buttons();
+}
+function pause(){
+ if(timer!==null)clearInterval(timer);
+ timer=null;buttons();
+}
+function move(t){
+ clock=Math.min(active.end,Math.max(0,t));
+ chart();
+}
+function seek(t){pause();move(t)}
+function play(){
+ if(timer!==null){pause();return}
+ const stop=active.p?active.mu+(active.p===1?0:active.p):exactSeam()?12:active.end;
+ if(clock>=stop)move(0);
+ const end=stop||Math.min(12,active.end);
+ timer=setInterval(()=>{move(clock+1);if(clock>=end)pause()},1000/Number(el('speed').value));
+ buttons();
+}
+let flipData=[];
+function countFlips(){
+ const orbit=active.p>1||exactSeam(),start=active.p>1?active.mu:0,stop=orbit?start+(active.p||12):active.p===1?active.mu:active.end;
+ const a=Array(seed.length).fill(0);
+ for(let k=start;k<stop;k++){
+  const x=active.get(k),y=active.get(k+1);
+  for(let j=0;j<x.length;j++)a[j]+=+(x[j]!==y[j]);
+ }
+ flipData=a;
+ el('flipSlider').max=seed.length;
+ el('flipRange').textContent=L('各格翻转次数','Flips per site')+' · t = '+start+' … '+stop+(orbit?L(' · 一个周期',' · one period'):'');
+ el('flipStats').textContent=L('最少 ','Min ')+Math.min(...a)+L(' 次  /  最多 ','   /   Max ')+Math.max(...a)+L(' 次','');
+ el('flipStory').textContent=orbit?L('一个非平凡周期内，没有任何一格能始终保持原色。论文第 8 节还证明，在无限直线上，只要一个格子最终不再改变，每个格子都会最终稳定。','Every site changes during a nontrivial cycle. Section 8 proves that on the line, if one site eventually stops changing, each site eventually does.'):
+ line()?L('这里只统计可见窗口内的有限步数。试试“一处空缺”，分别选择 G 和 U。两种规则下，每格都会最终稳定，但整个无限直线始终在变化。','This is a finite observation. Try One vacancy with G and U. Each site eventually settles even while motion continues somewhere on the line.'):
+ active.p===1?L('这里统计从初态到首次静止的翻转次数。点击任意柱子，查看该格在这段时间内改变了几次。','Counts run from time zero to the first fixed row. Select a bar to inspect that site.'):
+ L('统计截至有限搜索的最后一步。点击柱子查看单格。','Counts run to the search limit. Select a bar to inspect that site.');
+ drawFlips();
+}
+function drawFlips(){
+ const {ctx,w,h}=context(el('flips')),j=+el('flipSlider').value-1,dx=w/seed.length;
+ const max=Math.max(1,...flipData);
+ flipData.forEach((c,i)=>{
+  const height=c?Math.max(3,(h-3)*c/max):2;
+  ctx.fillStyle=i===j?palette.rust:c?'#287871':'#b4cdca';
+  ctx.fillRect(i*dx,h-height,Math.max(.8,dx-(dx>8?2:.5)),height);
+ });
+ el('flipSpot').textContent=L('第 '+(j+1)+' 格 · 翻转 '+flipData[j]+' 次','Site '+(j+1)+' · '+flipData[j]+' flips');
+}
+el('flipSlider').oninput=drawFlips;
+el('flips').onclick=e=>{
+ const rect=e.currentTarget.getBoundingClientRect();
+ el('flipSlider').value=1+Math.floor(seed.length*(e.clientX-rect.left)/rect.width);
+ drawFlips();
+};
+function reset(useCache=false){
+ pause();clock=0;
+ seed=seed.padEnd(minN(),'0').slice(0,256);
+ for(const id of ['width','length']){el(id).min=minN();el(id).value=seed.length}
+ el('word').value=seed;el('err').textContent='';
+ if(!useCache||states.seed!==seed||states.r!==rule()||states.m!==rev()){
+  states={seed,r:rule(),m:rev()};
+  for(let b of finite)if(b!=='P'||seed.length>=3)states[b]=simulate(seed,rule(),b,rev());
+ }
+ if(!states[mode()])states[mode()]=simulate(seed,rule(),mode(),rev());
+ active=states[mode()];
+ el('flipSlider').max=seed.length;el('flipSlider').value=Math.ceil(seed.length/2);el('scrub').max=active.end; el('limit').textContent=active.end;
+ describe();seedChart();miniCharts();chart();countFlips();
+}
+function show(i){
+ preset=i;const a=presets[i];
+ seed=a[2];el('rule').value=a[3];el('wall').value=a[4];el('horizon').value=a[5];el('mark').checked=true;el('mirror').checked=false;reset();
+}
+function custom(s){
+ preset=-1;seed=s;reset();
+}
+function setWall(b){
+ el('wall').value=b;
+ if(preset!==-1&&presets[preset][4]!==b)preset=-1;
+ reset(true);
+}
+function resize(n){
+ n=Math.max(minN(),Math.min(256,Math.round(n)||minN()));
+ custom(seed.slice(0,n).padEnd(n,'0'));
+}
+presets.forEach((a,i)=>{
+ const b=document.createElement('button');b.onclick=()=>show(i);b.id='case'+i;el('examples').append(b);
+});
+for(let b of finite){
+ const item=document.createElement('button');item.id='mini'+b;item.innerHTML='<b></b><canvas aria-hidden="true"></canvas><strong></strong>';
+ item.onclick=()=>{setWall(b);if(window.innerWidth<=740)el('chart').scrollIntoView({block:'center'})};
+ el('compare').append(item);
+}
+el('wall').onchange=()=>setWall(mode());
+for(let id of ['mirror','rule'])el(id).onchange=()=>custom(seed);
+el('mark').onchange=()=>{describe();chart()};
+el('apply').onclick=()=>{
+ const word=el('word').value.replace(/\s/g,'');
+ if(!/^[01]+$/.test(word)||word.length<minN()||word.length>256){
+  el('err').textContent=L('请输入 '+minN()+' 至 256 位的 0/1 序列。','Enter '+minN()+' to 256 binary digits.');return;
+ }
+ custom(word);
+};
+el('word').onkeydown=e=>{if(e.key==='Enter')el('apply').click()};
+el('length').oninput=()=>{el('width').value=el('length').value};
+el('length').onchange=()=>resize(+el('length').value);
+el('width').onchange=()=>resize(+el('width').value);
+el('width').onkeydown=e=>{if(e.key==='Enter')el('width').blur()};
+el('full').onclick=()=>custom('1'.repeat(seed.length));
+el('empty').onclick=()=>custom('0'.repeat(seed.length));
+el('random').onclick=()=>custom(Array.from(seed,()=>Math.random()<.5?0:1).join(''));
+el('flip').onclick=()=>custom(reverse(seed));
+function site(e){
+ const rect=el('seed').getBoundingClientRect();
+ return Math.max(0,Math.min(seed.length-1,Math.floor((e.clientX-rect.left)*seed.length/rect.width)));
+}
+function stroke(i){
+ const lo=Math.min(i,drag.last),hi=Math.max(i,drag.last);
+ seed=seed.slice(0,lo)+drag.bit.repeat(hi-lo+1)+seed.slice(hi+1);
+ drag.last=i;el('word').value=seed;seedChart();
+}
+el('seed').onpointerdown=e=>{
+ if(drag||e.button!==0)return;
+ pause();const i=site(e);
+ el('seed').setPointerCapture(e.pointerId);
+ drag={id:e.pointerId,bit:seed[i]==='1'?'0':'1',last:i};stroke(i);
+};
+el('seed').onpointermove=e=>{if(drag&&drag.id===e.pointerId)stroke(site(e))};
+el('seed').onlostpointercapture=e=>{if(drag&&drag.id===e.pointerId){drag=null;custom(seed)}};
+el('chart').onclick=e=>{
+ const loc=e.clientY-el('chart').getBoundingClientRect().top;
+ const col=e.clientX-el('chart').getBoundingClientRect().left-view.x;
+ el('flipSlider').value=Math.max(1,Math.min(seed.length,1+Math.floor(seed.length*col/view.width)));drawFlips();
+ seek(view.start+Math.min(view.count-1,Math.max(0,Math.floor((loc-view.y)/view.dh))));
+};
+el('chart').onkeydown=e=>{
+ if(['ArrowRight','ArrowDown','ArrowLeft','ArrowUp',' '].includes(e.key)){
+  e.preventDefault();if(e.key===' ')play();else seek(clock+(['ArrowRight','ArrowDown'].includes(e.key)?1:-1));
+ }
+};
+el('play').onclick=play;
+el('reset').onclick=()=>seek(0);
+el('prev').onclick=()=>seek(clock-1);
+el('next').onclick=()=>seek(clock+1);
+el('scrub').oninput=()=>seek(+el('scrub').value);
+el('horizon').onchange=chart;
+el('speed').onchange=()=>{if(timer){pause();play()}};
+el('jump').onclick=()=>seek(exactSeam()?12:active.p?active.mu+(active.p===1?0:active.p):active.end);
+el('lang').onclick=()=>{
+ english=!english;document.documentElement.lang=english?'en':'zh-CN';
+ document.querySelectorAll('[data-en]').forEach(e=>e.textContent=english?e.dataset.en:e.dataset.zh);
+ el('lang').textContent=english?'中文':'English';
+ el('lang').lang=english?'zh-CN':'en';el('err').textContent='';
+ describe();seedChart();miniCharts();chart();countFlips();
+};
+el('save').onclick=()=>{
+ const link=document.createElement('a');link.download='SardinesII_'+rule()+'_'+mode()+'_'+clock+'.png';
+ link.href=el('chart').toDataURL();link.click();
+};
+window.addEventListener('resize',()=>{seedChart();miniCharts();chart();drawFlips()});
+show(0);
+</script>
+</body>
+</html>

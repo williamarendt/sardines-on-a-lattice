@@ -4,7 +4,7 @@
 
 **Sardine Cellular Automata (SCA)** use a local count to choose a direction. An occupied site sends a signal to one destination. Signals that meet merge. A site with no occupied neighbours is occupied at the next tick, whatever its current state. These simple rules let us ask when a group can travel, how a hole spreads and how different histories can lead to one pattern.
 
-[中文说明](README.zh-CN.md) · [Rule numbering](docs/protocol.md) · [Paper I and its data](papers/01/README.md) · [Paper II and its data](papers/02/README.md) · [Research questions](docs/questions.md)
+[中文说明](README.zh-CN.md) · [Rule numbering](docs/protocol.md) · [Paper I and its data](papers/01/README.md) · [Paper II and its data](papers/02/README.md) · [The Long Way Home](papers/longwayhome/README.md) · [Research questions](docs/questions.md)
 
 | Step 8 | Step 32 | Step 128 |
 |:---:|:---:|:---:|
@@ -39,12 +39,15 @@ The quick check covers the catalogues, local witnesses, finite rings, erasures a
 
 For Paper II run `python papers/02/reproduce.py --independent` and `python papers/02/figures.py`. See the [verification notes](papers/02/README.md).
 
+For the unnumbered companion *The Long Way Home*, run `python papers/longwayhome/reproduce.py`. Add `--bound` to rebuild the upper bound or `--full` to include both orbit censuses. The [companion notes](papers/longwayhome/README.md) list the requirements.
+
 ## Series
 
 | Paper | Scope | Computational material |
 |---|---|---|
 | I · Rule classes and the dynamics of rule 3240 | Numbering, common fixed points, deletion repair, finite defects, preimages, strip dynamics and temporal periods | [Methods, certificates and data](papers/01/README.md) |
 | II · Life in a Narrow Channel | Fixed basins, least time periods, the 12-step interface and settling times under three walls | [Methods, graphs and data](papers/02/README.md) |
+| The Long Way Home | Long periods on rings, a cubic construction, a uniform upper bound and exact maxima through 46 cells | [Proof checks, witnesses and data](papers/longwayhome/README.md) |
 
 Shared algorithms live in [sardines](sardines/). Paper-specific experiments and data live together under [papers](papers/). The [series guide](papers/README.md) describes how to add a paper without moving prior results.
 

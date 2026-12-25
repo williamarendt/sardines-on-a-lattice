@@ -24,6 +24,7 @@
 | 一维、正方格四邻域、三角形、六边形和立方体六面邻域 | [其他小型目录](catalogues/small.csv) |
 | 第一篇各项结论和核验程序的对应关系 | [第一篇索引](papers/01/README.md) |
 | 第二篇的一维规则、周期图与三类边界 | [第二篇索引](papers/02/README.md) |
+| 番外 The Long Way Home，一维环最大周期的上界、三次构造与 3 至 46 格的完整普查 | [实验与证明核验](papers/longwayhome/README.md) |
 | 单孔从第 0 步到第 1024 步的完整数据 | [单孔增长](papers/01/data/growth.csv) |
 | 5 至 20 列的全部条带状态统计 | [条带周期](papers/01/data/strips.csv) |
 | 后续研究方向 | [问题清单](docs/questions.md) |
@@ -44,6 +45,8 @@ py reproduce.py --full
 前两项安装 NumPy 并跑基础测试。第三项快速核验，第四项全量重算并比对。全量核验建议预留 2 GB 可用内存。输出保存在新建的 `build/` 子目录，原始数据保持不变。重画插图可执行 `py make_figures.py`。
 
 第二篇另用 `py papers/02/reproduce.py --independent` 重算六份数据，运行 `py papers/02/figures.py` 重画三幅时空图。输出位于 `build/02/`。
+
+番外使用 `py papers/longwayhome/reproduce.py`。加 `--bound` 重建上界证明中的有限计算，加 `--full` 还会重新枚举全部周期。后两项需要支持 C++17 的 g++，全量普查建议预留 4 GB 可用内存。
 
 请区分无限平面上的有限空洞、整列空洞和有限环面。单孔最上行恰有 `2t+1` 个空格，总空格数是否按二次量级增长仍未证明。最小周期排除 2、5、6 仅适用于列内同色的子系统，二维棋盘格就有周期 2。
 

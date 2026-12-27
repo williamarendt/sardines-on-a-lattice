@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nine Ticks in the Dark · Sardines on a Lattice III</title>
+<style>
+*{box-sizing:border-box}body{--sea:#006760;--ink:#103947;--rust:#a84428;--line:#cdd9d4;background:#f4f2e9;color:var(--ink);font:16px/1.55 system-ui,sans-serif;margin:0}
+main{width:min(1060px,94%);margin:auto;padding:25px 0 36px}header,nav,.line,.params{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,.line{justify-content:space-between}
+header{color:var(--sea);font-size:.78rem;letter-spacing:.12em;font-weight:700}
+button,select,input{font:inherit;color:var(--ink);background:#fffefa;border:1px solid #b4c8c2;border-radius:7px;padding:8px 13px;max-width:100%;min-height:42px}button,select{cursor:pointer}button:hover:not(:disabled){border-color:var(--sea);box-shadow:0 0 0 1px var(--sea)}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #e49756;outline-offset:3px}
+button:disabled{opacity:.48;cursor:default}.cta{color:white;background:var(--sea);border-color:var(--sea);font-weight:700}h1,h2,p,figure{margin:0}h1{font:700 clamp(2rem,4vw,3.6rem)/1.28 Georgia,"Songti SC",serif;letter-spacing:-.025em;margin:15px 0 5px}h2{font:700 1.45rem Georgia,"Songti SC",serif}
+p{max-width:80ch;color:#37535b}.params{margin:20px 0}.params label{display:flex;gap:8px;align-items:center}
+#inner{background:var(--ink);color:#fbf5e9;padding:20px 22px;border-radius:13px}.ticks{display:grid;grid-template-columns:repeat(9,1fr);gap:7px;margin:12px 0}.tick{display:grid;justify-items:center;border:1px solid #ffffff45;border-radius:7px;background:#fff1;padding:8px 1px}.tick b{font:700 clamp(1.1rem,3.1vw,2.3rem)/1.3 Georgia,serif;font-variant-numeric:tabular-nums}
+.tick small{font:12px system-ui,sans-serif;opacity:.85}.heard{background:#f3ebdd;color:#103947}.next{color:#ffd3a3;border:2px solid #efae74}.skip{opacity:.45}
+#summary{color:#b9e1dc;font-weight:600}#summary b{font-size:1.4rem;color:#fff}#next{background:#ffd8ad;color:#113743;border-color:transparent;font-weight:700}#next:disabled{opacity:.8}
+#story{margin-top:24px}.photos{display:grid;grid-template-columns:repeat(3,1fr);gap:3%;margin:14px 0}canvas{display:block;width:100%;height:auto;image-rendering:pixelated}figcaption{padding:8px 0;text-align:center;font-size:.96rem;font-weight:600}
+#candidates{font-size:.93rem;color:#42626a;margin:10px 0;overflow-wrap:anywhere}#details{padding:10px 0;line-height:1.65}#intro{max-width:100%}
+#extra{border-top:1px solid #bfcec9;padding-top:16px;margin-top:20px}#answer{font-weight:700;color:var(--sea)}#custom{width:92px}#lookup{margin-top:12px}#counts{flex:1;min-width:180px}small{font-size:.83rem}#lang{font-weight:500;font-size:.9rem;min-height:36px;padding:5px 11px}.foot{font-size:.85rem;color:#4b6669;margin:18px 0}
+@media(max-width:660px){body{font-size:14px}main{padding:13px 0}#inner{padding:13px 10px}.ticks{gap:3px}.tick{padding:6px 0}.tick b{font-size:clamp(.8rem,3.8vw,1.2rem)}.params,nav{gap:6px}button,select,input{padding:7px 9px}figcaption{font-size:.84rem}header{font-size:.68rem;letter-spacing:.06em}#next{max-width:100%}.photos{gap:7px}h2{font-size:1.18rem}.tick small{font-size:10px}}
+</style>
+<main>
+<header><span>SARDINES ON A LATTICE &nbsp; / &nbsp; III</span><button id="lang">English</button></header>
+<h1 id="title">黑暗中的九次报数</h1>
+<p id="intro"></p>
+<div class="params">
+<label><span id="rl"></span><input id="custom" inputmode="numeric" type="number" min="1" max="5040" value="150" required></label>
+<button id="apply"></button><button id="random"></button>
+<label><span id="sl"></span><select id="strategy"></select></label>
+</div>
+<section id="inner">
+<div class="line"><strong id="progress"></strong><span id="summary" role="status"></span></div>
+<div class="ticks" id="ticks"></div>
+<div class="line"><nav><button id="reset"></button><button id="prev"></button><button id="next"></button></nav><span id="message"></span></div>
+</section>
+<div id="candidates"></div>
+<section id="story">
+<div class="line"><h2 id="compare"></h2><select id="pair" aria-label="Compare two classes"></select></div>
+<div class="photos">
+<figure><canvas width="570" height="570" id="left"></canvas><figcaption id="first"></figcaption></figure>
+<figure><canvas width="570" height="570" id="right"></canvas><figcaption id="second"></figcaption></figure>
+<figure><canvas width="570" height="570" id="diff"></canvas><figcaption id="difference"></figcaption></figure>
+</div>
+<div class="line"><label><span id="frame"></span> <input type="range" min="0" max="9" value="8" id="slider"></label><button id="sync"></button></div>
+<p id="details"></p>
+</section>
+<section id="extra"><h2 id="testTitle"></h2><p id="testHelp"></p>
+<form class="line" id="lookup"><input aria-label="Counts" id="counts" placeholder="4 12 22 37 54 77 103 132" autocomplete="off">
+<button id="filter" class="cta"></button></form>
+<div role="status" id="answer"></div></section>
+<p class="foot" id="foot"></p>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+let zh=true, target=150,hide=false,heard=[],upcoming=[],choices=[],mode=0;
+const tr=(a,b)=>zh?a:b;
+const text=(id,a,b)=>$(id).textContent=tr(a,b);
+const pairs=[[150,1350],[1137,2370],[2263,4888],[2266,2368],[2324,2423],[2564,3624]];
+const words=[''], rows=[[]], all=[];
+const W=27,M=13*W+13,dirs=[0,-W,1-W,1,1+W,W,W-1,-1,-W-1];
+function simulate(word,stop=9,image=false){
+ const step=[0],seq=[1];
+ for(let j=1;j<=8;j++)step.push(dirs[word.indexOf(String(j))+1]);
+ const hole=new Uint8Array(W*W),hit=new Uint8Array(W*W);hole[M]=1;
+ for(let t=1;t<=stop;t++){
+  hit.fill(0);
+  for(let i=-t;i<=t;i++)for(let p=M+W*i-t;p<=M+W*i+t;p++){
+   const k=8-hole[p-W-1]-hole[p-W]-hole[p-W+1]-hole[p-1]-hole[p+1]-hole[p+W-1]-hole[p+W]-hole[p+W+1];
+   if(!hole[p]||k===0)hit[p+step[k]-step[8]]=1;
+  }
+  let sum=0;
+  for(let i=-t;i<=t;i++)for(let p=M+W*i-t;p<=M+W*i+t;p++)sum+=(hole[p]=1-hit[p]);
+  seq.push(sum);
+ }
+ return image?hole:seq;
+}
+function catalogue(prefix,rest){
+ if(!rest){
+   if(prefix[1]<prefix[7]){all.push(words.length);words.push(prefix);rows.push(simulate(prefix))}
+   return;
+ }
+ for(const d of rest)if(prefix.length%2||!prefix||d>prefix[0])catalogue(prefix+d,rest.replace(d,''));
+}
+catalogue('','12345678');
+function survivors(I,rule){return all.filter(i=>I.every(t=>rows[i][t]===rows[rule][t]))}
+function plan(I,r,m,C){
+ if(!m)return I.length<9?[I.length+1]:[];
+ if(m===1)return [3,4,5,6,7,8,9].slice(I.length);
+ if(m===2)return I.length?(rows[r][3]===29?[4,5,6,7,8]:[5,6,7,8,9]).slice(I.length-1):[3];
+ if(C.length===1)return [];
+ if(I.length<3)return [3,4,5].slice(I.length);
+ const z=rows[r];
+ if(z[3]===24&&z[4]===41&&z[5]===62)return I.length===3?[7]:[z[7]===118?8:9];
+ if(I.length===4){
+  const prev=survivors([3,4,5],r);
+  return plan([3,4,5],r,m,prev).slice(1);
+ }
+ for(let i=6;i<9;i++)for(let j=i+1;j<=9;j++)
+  if(new Set(C.map(x=>rows[x][i]*1000+rows[x][j])).size===C.length)return [i,j];
+ throw Error("Missing branch");
+}
+function countString(C){
+ return C.slice(0,12).join(' · ')+(C.length>12?' …':'');
+}
+function render(sync=true){
+ choices=survivors(heard,target);
+ upcoming=plan(heard,target,mode,choices);
+ const t=upcoming[0], last=heard[heard.length-1]||0;
+ $('ticks').replaceChildren();
+ for(let j=1;j<=9;j++){
+  const used=heard.includes(j);
+  const node=document.createElement('div');
+  node.className='tick '+(used?'heard':j===t?'next':(!t||j<t)?'skip':'');
+  node.innerHTML='<small>t '+j+'</small><b>'+(used?rows[target][j]:(!t||j<t)?'–':'·')+'</b>';
+  $('ticks').append(node);
+ }
+ text('progress','已听 '+heard.length+' 次','Readings taken · '+heard.length);
+ $('summary').innerHTML=tr('剩余规则 ','Classes left · ')+'<b>'+choices.length.toLocaleString('en-US')+'</b>';
+ $('prev').disabled=!heard.length;$('next').disabled=!t;
+ text('next',t?'听第 '+t+' 步 →':'采样结束',t?'Read tick '+t+' →':'Schedule complete');
+ text('message',choices.length===1?'唯一答案 · '+target:'尚不能唯一确定',choices.length===1?'Identified · '+target:'Still ambiguous');
+ text('candidates','符合报数的编号  '+countString(choices),'Consistent classes  '+countString(choices));
+ if(sync)$('slider').value=last;
+ draw();
+}
+function draw(){
+ const t=+$('slider').value;
+ const [a,b]=pairs[+$('pair').value];
+ const x=simulate(words[a],t,true),y=simulate(words[b],t,true);
+ const canvases=['left','right','diff'].map(k=>$(k).getContext('2d'));
+ const side=2*t+1, size=570/side;
+ let d=0;
+ for(let i=0;i<side;i++)for(let j=0;j<side;j++){
+  let p=M+(i-t)*W+j-t,xx=x[p],yy=y[p]; d+=xx!==yy?1:0;
+  const colors=[xx?'#f3ebdd':'#103947',yy?'#f3ebdd':'#103947',xx===yy?'#e6e6dc':xx?'#b34628':'#006760'];
+  canvases.forEach((ctx,k)=>{
+   ctx.fillStyle=colors[k];
+   ctx.fillRect(Math.round(j*size),Math.round(i*size),Math.round((j+1)*size)-Math.round(j*size),Math.round((i+1)*size)-Math.round(i*size));
+   ctx.strokeStyle='#71908e55';ctx.lineWidth=1.2;ctx.strokeRect(j*size,i*size,size,size);
+  });
+ }
+ text('frame','对照第 '+t+' 步','Frame '+t);
+ for(const [id,r] of [['first',a],['second',b]])text(id,r+' 号 · '+rows[r][t]+' 孔','Rule '+r+' · '+rows[r][t]+' holes');
+ text('difference',d+' 处不同',d+' differences');
+ text('details','米色表示空洞。差异图中，砖红只在左图为空，绿色只在右图为空。两图按各自的随流坐标对齐。上方的推断只用报数。这一对在第九步分别报出 '+rows[a][9]+' 和 '+rows[b][9]+'。',
+ 'Cream cells are holes. Rust marks holes unique to the left image and green those unique to the right. Each grid uses its own moving frame. Only counts enter the inference above. At tick nine this pair reports '+rows[a][9]+' and '+rows[b][9]+'.');
+}
+function lookup(){
+ let s=$('counts').value.trim();
+ if(!s){$('answer').textContent='';return}
+ const vals=s.split(/[\s,，、]+/);
+ if(vals.length>9||vals.some(v=>!/^[0-9]+$/.test(v)|| +v<1||+v>361)){
+  text('answer','请输入 1 至 9 个正整数，每项不超过 361。','Enter 1 to 9 positive integers, each at most 361.');return;
+ }
+ const C=all.filter(i=>vals.every((v,j)=>rows[i][j+1]===+v));
+ text('answer',C.length+' 个匹配  '+countString(C),C.length+(C.length===1?' match  ':' matches  ')+countString(C));
+}
+function localize(){
+ document.documentElement.lang=zh?'zh-CN':'en';
+ text('lang','English','中文');text('title','黑暗中的九次报数','Nine Ticks in the Dark');
+ text('intro','在一片占满的海洋里挖去一格。只听空洞数，能从 5,040 类规则中找出哪一类在支配鱼群吗？',
+ 'Make one hole in a full sea. Which of the 5,040 classes governs the school? Listen only to the number of holes.');
+ text('rl','规则','Rule');text('sl','采样','Schedule');text('apply','载入','Load');text('random','随机隐藏','Hide a random rule');
+ $('strategy').replaceChildren(...tr(['每步都听','固定七次','两批六次','最多五次'],['Every tick','Seven fixed','Six in two batches','At most five']).map((v,i)=>new Option(v,i)));
+ $('strategy').value=mode;
+ text('reset','重来','Restart');text('prev','撤回','Undo');
+ text('compare','第八步仍然打平的六对规则','Six pairs still tied at tick eight');
+ text('sync','对齐最近一次报数','Go to last reading');text('testTitle','查自己的报数','Try your own counts');
+ text('testHelp','从第一步起连续输入，空格或逗号分隔，最多九次。','Start at tick one. Separate up to nine consecutive counts with spaces or commas.');
+ text('filter','查找规则','Find classes');
+ text('foot','正传第三篇 · 单孔、八方向双射、按正方形对称取等价类。全部计算在本机完成。','Paper III · One initial hole and bijective directions, up to square symmetry. All computations run locally.');
+ render(false);lookup();
+}
+function loadRule(r,hidden=false){
+ target=r;hide=hidden;heard=[];$('custom').value=hide?'':r;
+ $('custom').placeholder=hide?'?':'';render();
+}
+$('lang').onclick=()=>{zh=!zh;localize()};
+$('apply').onclick=()=>{if($('custom').reportValidity())loadRule(+$('custom').value)};
+$('custom').onkeydown=e=>{if(e.key==='Enter')$('apply').click()};
+$('random').onclick=()=>loadRule(Math.floor(Math.random()*5040)+1,true);
+$('strategy').onchange=()=>{mode=+$('strategy').value;heard=[];render()};
+$('next').onclick=()=>{if(upcoming.length){heard.push(upcoming[0]);render()}};
+$('prev').onclick=()=>{heard.pop();render()};$('reset').onclick=()=>{heard=[];render()};
+$('pair').replaceChildren(...pairs.map((v,i)=>new Option(v.join('  /  '),i)));
+$('slider').oninput=draw;$('pair').onchange=draw;
+$('sync').onclick=()=>{$('slider').value=heard[heard.length-1]||0;draw()};
+$('lookup').onsubmit=e=>{e.preventDefault();lookup()};
+heard=[1,2,3,4,5,6,7,8];localize();
+</script>
+</html>

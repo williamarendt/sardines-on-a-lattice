@@ -15,6 +15,8 @@
 
 第二篇的一维实验可直接打开 [channel.html](channel.html)。先看“19 格断环”，把同一行放在周期环和三种墙之间，再看“两海相接”，比较无限直线上的 12 周期与首尾相接后的 770 周期。
 
+第三篇《黑暗中的九次报数》可直接打开 [dark.html](dark.html)。先比较八次报数相同的两幅图，再听第九次。载入 1417 号规则并选择“最多五次”，可以试到需要临时改变最后一次采样时间的分支。
+
 ## 去哪里找结果
 
 | 想看什么 | 文件 |
@@ -24,6 +26,7 @@
 | 一维、正方格四邻域、三角形、六边形和立方体六面邻域 | [其他小型目录](catalogues/small.csv) |
 | 第一篇各项结论和核验程序的对应关系 | [第一篇索引](papers/01/README.md) |
 | 第二篇的一维规则、周期图与三类边界 | [第二篇索引](papers/02/README.md) |
+| 正传第三篇，单孔报数、最优采样、三孔分类和永久不可分辨的规则 | [第三篇索引](papers/03/README.md) · [六组开放问题](papers/03/questions.md) |
 | 番外 The Long Way Home，一维环最大周期的上界、三次构造与 3 至 46 格的完整普查 | [实验与证明核验](papers/longwayhome/README.md) |
 | 单孔从第 0 步到第 1024 步的完整数据 | [单孔增长](papers/01/data/growth.csv) |
 | 5 至 20 列的全部条带状态统计 | [条带周期](papers/01/data/strips.csv) |
@@ -45,6 +48,8 @@ py reproduce.py --full
 前两项安装 NumPy 并跑基础测试。第三项快速核验，第四项全量重算并比对。全量核验建议预留 2 GB 可用内存。输出保存在新建的 `build/` 子目录，原始数据保持不变。重画插图可执行 `py make_figures.py`。
 
 第二篇另用 `py papers/02/reproduce.py --independent` 重算六份数据，运行 `py papers/02/figures.py` 重画三幅时空图。输出位于 `build/02/`。
+
+第三篇运行 `py papers/03/reproduce.py`。加 `--full` 会重算全部方向表、采样策略并核验三孔分类，需要支持 C++17 的编译器。没有 OpenMP 时可使用 `--full --serial`。运行 `py papers/03/figures.py` 可重建论文中的 14 幅格点小图。
 
 番外使用 `py papers/longwayhome/reproduce.py`。加 `--bound` 重建上界证明中的有限计算，加 `--full` 还会重新枚举全部周期。后两项需要支持 C++17 的 g++，全量普查建议预留 4 GB 可用内存。
 

@@ -145,7 +145,7 @@ def step_holes_array(holes, origin):
         return holes.copy(), origin
     height, width = holes.shape
     a = np.ones((height + 8, width + 8), dtype=bool)
-    a[4 : 4 + height, 4 : 4 + width] = ~holes
+    a[4 : 4 + height, 4 : 4 + width] = np.logical_not(holes)
     padded = np.pad(a, 1, mode="constant", constant_values=True)
     count = np.zeros(a.shape, dtype=np.uint8)
     for dr, dc in N8:

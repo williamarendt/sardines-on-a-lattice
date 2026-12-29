@@ -4,13 +4,13 @@
 
 **Sardine Cellular Automata (SCA)** use a local count to choose a direction. An occupied site sends a signal to one destination. Signals that meet merge. A site with no occupied neighbours is occupied at the next tick, whatever its current state. These simple rules let us ask when a group can travel, how a hole spreads and how different histories can lead to one pattern.
 
-[中文说明](README.zh-CN.md) · [Rule numbering](docs/protocol.md) · [Paper I and its data](papers/01/README.md) · [Paper II and its data](papers/02/README.md) · [Paper III and its data](papers/03/README.md) · [The Long Way Home](papers/longwayhome/README.md) · [Research questions](docs/questions.md)
+[中文说明](README.zh-CN.md) · [Rule numbering](docs/protocol.md) · [Paper I and its data](papers/01/README.md) · [Paper II and its data](papers/02/README.md) · [Paper III and its data](papers/03/README.md) · [Paper IV and its data](papers/04/README.md) · [The Long Way Home](papers/longwayhome/README.md) · [Research questions](docs/questions.md)
 
 | Step 8 | Step 32 | Step 128 |
 |:---:|:---:|:---:|
 | ![Hole at step 8](figures/hole-8.png) | ![Hole at step 32](figures/hole-32.png) | ![Hole at step 128](figures/hole-128.png) |
 
-**One missing cell on an occupied plane, rule 3240.** Dark cells are occupied. Pale cells and the highlighted top row are empty. Each panel shows its entire expanding box at a different scale. The top row has exactly 2t + 1 holes. The asymptotic growth of the total number of holes remains open here.
+**One missing cell on an occupied plane, rule 3240.** Dark cells are occupied. Pale cells and the highlighted top row are empty. Each panel shows its entire expanding box at a different scale. The top row has exactly 2t + 1 holes. Paper IV proves quadratic growth of the total number of holes. Convergence of the fraction of holes in the box remains open.
 
 ## Try it
 
@@ -19,6 +19,8 @@ Download the repository, extract it, and open [index.html](index.html) in a brow
 For Paper II open [channel.html](channel.html) locally. Compare the same 19 cells on a ring and between three types of walls, or watch the two periodic tails meet on the infinite line. Select **English** to change languages.
 
 For Paper III open [dark.html](dark.html). After eight reports, two rules remain. Compare their pictures and listen at tick nine. Try the five-reading strategy or enter your own counts. See the [six open problems](papers/03/questions.md).
+
+For Paper IV open [geometry.html](geometry.html). Compare 3240 and 3234 at tick 384, then switch to 720. The gold outline marks a proved region of disagreement in the first comparison and a conjectured region of agreement in the second. See the [five open problems](papers/04/questions.md).
 
 The [square catalogue](catalogues/sq8.csv) lists **5,040** classes of eight-direction bijections. **3240** is the rank of one class. Its inverse word is `21876543`. [Other enumerated families](catalogues/small.csv) have independent rankings.
 
@@ -43,6 +45,8 @@ For Paper II run `python papers/02/reproduce.py --independent` and `python paper
 
 For Paper III run `python papers/03/reproduce.py`. Add `--full` for the C++17 census, sampling strategies and triple certificates. See the [verification notes](papers/03/README.md).
 
+For Paper IV run `python papers/04/reproduce.py` for the catalogue and the stripe proof. Add `--full` for the twelve histories or `--long` to include the 1,536-tick conjecture test. See the [verification notes](papers/04/README.md).
+
 For the unnumbered companion *The Long Way Home*, run `python papers/longwayhome/reproduce.py`. Add `--bound` to rebuild the upper bound or `--full` to include both orbit censuses. The [companion notes](papers/longwayhome/README.md) list the requirements.
 
 ## Series
@@ -52,6 +56,7 @@ For the unnumbered companion *The Long Way Home*, run `python papers/longwayhome
 | I · Rule classes and the dynamics of rule 3240 | Numbering, common fixed points, deletion repair, finite defects, preimages, strip dynamics and temporal periods | [Methods, certificates and data](papers/01/README.md) |
 | II · Life in a Narrow Channel | Fixed basins, least time periods, the 12-step interface and settling times under three walls | [Methods, graphs and data](papers/02/README.md) |
 | III · Nine Ticks in the Dark | Identifying rules from hole counts, optimal listening, oriented triples and permanent ambiguity | [Methods and data](papers/03/README.md) · [Open problems](papers/03/questions.md) |
+| IV · The Geometry of a Shoal | Upper edges, quadratic growth, opposite stripes and a common triangle conjecture | [Proof checks and data](papers/04/README.md) · [Open problems](papers/04/questions.md) |
 | The Long Way Home | Long periods on rings, a cubic construction, a uniform upper bound and exact maxima through 46 cells | [Proof checks, witnesses and data](papers/longwayhome/README.md) |
 
 Shared algorithms live in [sardines](sardines/). Paper-specific experiments and data live together under [papers](papers/). The [series guide](papers/README.md) describes how to add a paper without moving prior results.

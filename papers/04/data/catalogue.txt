@@ -1,0 +1,2 @@
+oriented, tick1, tick2, intervals, full = [40320, 2160, 864, 36, 12]
+Paper I edge ranks = [666, 672, 690, 696, 714, 720, 3186, 3192, 3210, 3216, 3234, 3240]

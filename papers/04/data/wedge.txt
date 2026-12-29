@@ -1,0 +1,12 @@
+Through 128 checked 180960 sites
+Through 256 checked 1422784 sites
+Through 384 checked 4774048 sites
+Through 512 checked 11283328 sites
+Through 640 checked 21999200 sites
+Through 768 checked 37970240 sites
+Through 896 checked 60245024 sites
+Through 1024 checked 89872128 sites
+Through 1152 checked 127900128 sites
+Through 1280 checked 175377600 sites
+Through 1408 checked 233353120 sites
+Through 1536 checked 302875264 sites

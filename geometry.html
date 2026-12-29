@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>鱼群的几何学 · Sardines on a Lattice IV</title>
+<style>
+:root{--ink:#103947;--muted:#4b6a73;--sea:#006760;--rust:#a84428;--paper:#fbfbf6;--pale:#edf3f1;--line:#cbd9d5;--gold:#e49a25}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.6 "Segoe UI","PingFang SC","Microsoft Yahei",sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1190px,93%);margin:0 auto;padding:24px 0}
+header,.inline,footer,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,footer,.row{justify-content:space-between}
+header{border-bottom:1px solid var(--ink);padding-bottom:10px}
+.brand{font:600 12px/1.5 system-ui,sans-serif;letter-spacing:1.9px;text-transform:uppercase}
+.brand i{color:var(--rust);font-style:normal;padding-right:10px}
+h1{font:600 clamp(28px,3vw,42px)/1.15 Georgia,"Songti SC","SimSun",serif;margin:20px 0 7px;letter-spacing:.02em}
+p{margin:0}
+#lead{font-size:16px;color:var(--muted)}
+button,select{cursor:pointer;min-height:36px;font:inherit;color:var(--ink);background:transparent;border:1px solid #afc4be;border-radius:6px;padding:4px 13px}
+button:hover,select:hover{background:#e8f1ed;border-color:var(--sea)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #008b7c;outline-offset:3px}
+#language{font-size:13px;border:0;text-decoration:underline;text-underline-offset:4px;padding-right:0}
+#play{background:var(--sea);color:white;min-width:76px;border-color:var(--sea)}
+button:disabled{opacity:.42;cursor:default}
+.controls{margin:20px 0 16px;padding:13px 0;border-block:1px solid var(--line);display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.controls .inline{gap:7px;flex-wrap:nowrap}
+select{font-weight:600;background:white;font-size:15px}
+.time{flex:1;min-width:170px;display:flex;gap:12px;align-items:center}
+.time span{display:inline-block;min-width:62px;font-weight:600}
+input[type=range]{width:100%;accent-color:var(--sea);cursor:pointer}
+input[type=checkbox]{accent-color:var(--sea);width:16px;height:16px;vertical-align:middle}
+#status{color:var(--rust);font-size:13px}
+.plots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+figure{margin:0}
+figcaption{display:flex;align-items:baseline;justify-content:space-between;gap:5px;margin:0 0 7px;flex-wrap:wrap}
+figcaption strong{font:600 22px/1.2 Georgia,"Songti SC",serif}
+figcaption span{color:var(--muted);font-size:14px}
+#total{font-weight:700;color:var(--rust)}
+.surface{position:relative;aspect-ratio:1/1;outline:1px solid var(--line);background:var(--pale)}
+canvas{height:100%;width:100%;display:block;position:absolute;inset:0;image-rendering:pixelated;cursor:crosshair}
+canvas.line{image-rendering:auto;pointer-events:none}
+.key{color:var(--muted);margin:12px 0 8px;gap:20px;font-size:14px}
+.key span:before{content:"";display:inline-block;width:11px;height:11px;border:1px solid var(--line);background:var(--dot);margin-right:7px;vertical-align:-1px}
+#readout{font:13px/1.65 Consolas,"Microsoft Yahei",monospace;color:var(--muted);min-height:23px}
+section{margin-top:14px;display:grid;grid-template-columns:1fr 1.55fr;gap:22px;border-block:1px solid var(--line);padding:16px 0}
+h2{font-size:16px;margin:0 0 5px}
+#gap{font:bold 23px/1.15 Georgia,serif;color:var(--rust)}
+#claim{color:var(--sea)}
+#desc,#detail{font-size:14px;color:var(--muted)}
+.tag{font-size:13px;color:var(--muted)}
+footer{padding-top:12px;color:var(--muted);font-size:13px}
+footer code{font-size:13px}
+@media(min-width:950px){.time{max-width:480px}}
+@media(max-width:850px){.controls{gap:9px}.time{order:5;flex:0 0 100%;max-width:none}.plots{gap:13px}figcaption strong{font-size:18px}figcaption span{font-size:12px}.brand{font-size:10px}}
+@media(max-width:650px){main{padding-top:10px}.plots{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.plots figure:last-child{grid-column:span 2}section{grid-template-columns:1fr;gap:14px}.controls{justify-content:space-between}.key{gap:5px 13px;font-size:13px}#lead{font-size:14px}.brand{letter-spacing:1px}button,select{padding:4px 9px}#play{min-width:56px}header{gap:3px}figcaption{display:block}figcaption span{display:block}.row{gap:3px}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="brand"><i>IV</i> Sardines on a Lattice</div><button id="language">English</button></header>
+<h1 id="title"></h1>
+<p id="lead"></p>
+<div class="controls">
+<div class="inline"><label for="pair" id="rules"></label><select id="pair"></select></div>
+<div class="inline"><button id="prev">−1</button><button id="play"></button><button id="next">+1</button></div>
+<label class="time"><span id="time"></span><input id="tick" type="range" min="0" max="384" value="64" aria-label="t"></label>
+<div class="inline"><button data-t="0">0</button><button data-t="11">11</button><button data-t="64">64</button><button data-t="384">384</button></div>
+<label class="tag"><input type="checkbox" id="mark" checked><span id="outline"></span></label>
+</div>
+<div class="plots">
+<figure><figcaption><strong id="aname"></strong><span id="acount"></span></figcaption><div class="surface"><canvas id="a"></canvas><canvas class="line" aria-hidden="true"></canvas></div></figure>
+<figure><figcaption><strong id="bname"></strong><span id="bcount"></span></figcaption><div class="surface"><canvas id="b"></canvas><canvas class="line" aria-hidden="true"></canvas></div></figure>
+<figure><figcaption><strong id="diff"></strong><span id="total"></span></figcaption><div class="surface"><canvas id="d"></canvas><canvas class="line" aria-hidden="true"></canvas></div></figure>
+</div>
+<div class="row"><div class="inline key"><span id="live" style="--dot:var(--ink)"></span><span id="empty" style="--dot:var(--pale)"></span><span id="onlya" style="--dot:var(--rust)"></span><span id="onlyb" style="--dot:var(--sea)"></span></div><div role="status" id="status"></div></div>
+<div id="readout"></div>
+<section>
+<div><h2><span id="net"></span> &nbsp;<b id="gap"></b></h2><p id="detail"></p></div>
+<div><h2 id="claim"></h2><p id="desc"></p></div>
+</section>
+<footer><span id="foot"></span><code id="words"></code></footer>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const word={3240:'21876543',3234:'21875643',720:'12876543',666:'12856743',3186:'21856743',
+  672:'12857643',3192:'21857643',690:'12865743',3210:'21865743',696:'12867543',3216:'21867543',714:'12875643'};
+const options=[[3240,3234],[3240,720],[666,3186],[672,3192],[690,3210],[696,3216],[714,3234]];
+for(const [i,pair] of options.entries()) $('pair').add(new Option(pair.join('   /   '),i));
+const vec=[[-1,0],[-1,1],[0,1],[1,1],[1,0],[1,-1],[0,-1],[-1,-1]];
+const dirs=id=>[[0,0],...Array.from({length:8},(_,k)=>vec[word[id].indexOf(String(k+1))])];
+const num=x=>x.toLocaleString('en-US');
+let en=false;
+const tr=(a,b)=>en?b:a;
+const put=(id,v)=>$(id).textContent=v;
+
+// A one is a hole. All twelve rules send a count of eight east.
+// Pad by occupied sites, visit every possible source for the new box,
+// then clear the holes reached by signals, isolated cells or births.
+function advance(old,t,table){
+  const n=2*t+1, w=n+6, buf=new Uint8Array(w*w), out=new Uint8Array(n*n);
+  out.fill(1);
+  for(let i=0;i<n-2;i++){
+    buf.set(old.subarray(i*(n-2),(i+1)*(n-2)),(i+4)*w+3);
+  }
+  for(let i=0;i<n;i++)for(let c=-1,p=(i+3)*w+2;c<n-1;c++,p++){
+    const k=8-buf[p-w-1]-buf[p-w]-buf[p-w+1]-buf[p-1]-buf[p+1]-buf[p+w-1]-buf[p+w]-buf[p+w+1];
+    if(buf[p] && k!==0)continue;
+    const dest=table[k], y=i+dest[0],x=c+dest[1];
+    if(x>=0 && x<n && y>=0 && y<n)out[y*n+x]=0;
+  }
+  return out;
+}
+const plots=['a','b','d'].map($), overlays=[...document.querySelectorAll('canvas.line')];
+const start=new Uint8Array([1]);
+let mode=0, ids, tables, cache, t=0, frames, job=0, playing=false,timer,focus=null;
+function reset(){
+  mode=Number($('pair').value);
+  ids=options[mode];tables=ids.map(dirs);
+  t=0;frames=[start,start];cache=new Map([[0,frames]]);
+  $('mark').disabled=mode>1;
+}
+function labels(){
+  document.documentElement.lang=en?'en':'zh-CN';
+  const values={
+    language:['English','中文'],title:['鱼群的几何学','The Geometry of a Shoal'],
+    lead:['从全满的平面上取走一格。两条规则的上沿始终相同，内部能差多少？','Remove one cell from an occupied plane. The upper edges always agree. How far apart can the interiors be?'],
+    rules:['规则','Rules'],outline:['标出三角形','Outline'],diff:['差异图','Differences'],net:['空格数净差','Net gap'],
+    live:['占据','Occupied'],empty:['空格','Hole'],
+    foot:['无限平面 · 行向南，列向东 · 单孔初态','Infinite plane · Rows south, columns east · One initial hole']
+  };
+  Object.entries(values).forEach(([id,v])=>put(id,v[+en]));
+  document.title=$('title').textContent+' · Sardines on a Lattice IV';
+  $('prev').title=tr('上一步','Previous tick');$('next').title=tr('下一步','Next tick');
+  playLabel();
+}
+function playLabel(){put('play',playing?tr('暂停','Pause'):tr('播放','Play'))}
+function pause(){playing=false;clearTimeout(timer);playLabel()}
+function go(target){
+  const my=++job;
+  target=Math.max(0,Math.min(384,Number(target)));
+  $('tick').value=target;
+  const checkpoint=12*Math.floor(target/12);
+  let u=checkpoint;
+  while(!cache.has(u))u-=12;
+  let pair=cache.get(u);
+  if(t>u && t<=target){pair=frames;u=t}
+  focus=null;
+  function chunk(){
+    if(my!==job)return;
+    const stamp=performance.now();
+    while(u<target){
+      u++;
+      pair=[advance(pair[0],u,tables[0]),advance(pair[1],u,tables[1])];
+      if(u%12===0)cache.set(u,pair);
+      if(performance.now()-stamp>26 && u<target){
+        put('status',tr('计算中 ','Computing ')+u+' / '+target);
+        requestAnimationFrame(chunk);return;
+      }
+    }
+    t=u;frames=pair;put('status','');draw();
+    if(playing){
+      if(t===384)pause();
+      else timer=setTimeout(()=>go(t+1),110);
+    }
+  }
+  chunk();
+}
+function draw(){
+  const n=2*t+1,[a,b]=frames,[x,y]=ids;
+  const counts=[0,0], diffs=new Uint8Array(n*n);
+  let size=0,bad=0;
+  for(let v=0;v<n*n;v++){
+    const i=Math.floor(v/n),c=v%n,j=2*t-c,k=2*t-i;
+    if(a[v]!==b[v]){diffs[v]=a[v]?1:2;counts[diffs[v]-1]++}
+    if((mode===0 && j>=2 && i>=j+4 && k>=2*j)||(mode===1 && j<=t && j>2*k)){
+      size++;bad+=Number(a[v]!==b[v]);
+    }
+  }
+  const holes=[a,b].map(z=>z.reduce((s,v)=>s+v,0));
+  const diff=counts[0]+counts[1];
+  put('time','t = '+t);
+  $('prev').disabled=t===0;$('next').disabled=t===384;
+  put('aname',x);put('bname',y);
+  put('acount',num(holes[0])+tr(' 个空格',' holes'));put('bcount',num(holes[1])+tr(' 个空格',' holes'));
+  put('total',num(diff)+tr(' 处',' cells')+' · '+(100*diff/(n*n)).toFixed(2)+'%');
+  put('gap',num(Math.abs(holes[0]-holes[1])));
+  put('onlya',tr('仅 '+x+' 为空','Hole in '+x+' only'));put('onlyb',tr('仅 '+y+' 为空','Hole in '+y+' only'));
+  put('detail',tr('仅在 '+x+' 为空的有 '+num(counts[0])+' 格，仅在 '+y+' 为空的有 '+num(counts[1])+' 格。差异图保留了两部分。',num(counts[0])+' holes occur only in '+x+' and '+num(counts[1])+' only in '+y+'. Both sets appear in the difference map.'));
+  put('words',word[x]+'  /  '+word[y]);
+  if(mode===0 && t>=11){
+    put('claim',tr('定理 4.1　反相条纹','Theorem 4.1 · Opposite stripes'));
+    put('desc',tr('三角形内的 '+num(size)+' 格中，'+num(bad)+' 格不同。从第 11 步起，3240 在偶数列为空，3234 在奇数列为空。',num(bad)+' of '+num(size)+' sites in the triangle differ. From tick 11 onwards, 3240 has holes in even columns and 3234 in odd columns.'));
+  }else if(mode===0){
+    put('claim',tr('条纹的起点','Before tick eleven'));
+    put('desc',tr('规则仅交换了邻居数 5、6 对应的方向。定理 4.1 从第 11 步开始，届时显示它保证的区域。','The two rules swap the directions for counts 5 and 6. The certified triangle is shown from tick 11.'));
+  }else if(mode===1){
+    put('claim',tr('猜想　共同三角形','Conjecture · A common triangle'));
+    put('desc',tr('满足 t ≤ c < 2r、r ≤ t 的 '+num(size)+' 格中，有 '+num(bad)+' 格不同。论文核验到第 1,536 步，仍待证明。',num(bad)+' of '+num(size)+' sites differ where t ≤ c < 2r and r ≤ t. Agreement has been checked through tick 1,536. The general claim remains open.'));
+  }else{
+    put('claim',tr('第 8 节　交换计数 1 和 2','Section 8 · Swapping counts 1 and 2'));
+    put('desc',tr('两条规则的逆词只有开头的两个数字对调。第 '+t+' 步最上行都有 '+n+' 个空格。请对比净差和差异图。','Only the first two digits of the inverse words are exchanged. Both upper edges contain '+n+' holes at tick '+t+'. Compare the net gap with the difference map.'));
+  }
+  plots.forEach((canvas,z)=>{
+    const ctx=canvas.getContext('2d');canvas.width=canvas.height=n;
+    const img=ctx.createImageData(n,n),pix=img.data,src=z===2?diffs:frames[z];
+    const colors=z===2?[[237,243,241],[168,68,40],[0,103,96]]:[[16,57,71],[237,243,241]];
+    for(let i=0;i<src.length;i++){
+      const col=colors[src[i]],u=i*4;
+      pix[u]=col[0];pix[u+1]=col[1];pix[u+2]=col[2];pix[u+3]=255;
+    }
+    ctx.putImageData(img,0,0);
+    canvas.setAttribute('aria-label',(z===2?$('diff').textContent:tr('规则 ','Rule ')+ids[z])+' · t = '+t);
+  });
+  outline();
+}
+function outline(){
+  const n=2*t+1;
+  overlays.forEach((canvas,z)=>{
+    const s=canvas.clientWidth;if(!s)return;
+    const scale=Math.min(3,window.devicePixelRatio||1);
+    canvas.width=canvas.height=Math.round(s*scale);
+    const ctx=canvas.getContext('2d');ctx.scale(scale,scale);
+    const unit=s/n;
+    if(z===2 && $('mark').checked && ((mode===0 && t>=11)||(mode===1 && t>=1))){
+      const m=(2*t-4)/3;
+      const pts=mode===0?[[2*t-2,6],[2*t-2,2*t-4],[2*t-m,m+4]]:[[t,2*t],[t,1.5*t],[2*t,2*t]];
+      ctx.beginPath();
+      pts.forEach(([c,i],v)=>ctx[v?'lineTo':'moveTo']((c+.5)*unit,(i+.5)*unit));
+      ctx.closePath();ctx.lineJoin='round';ctx.lineWidth=4;ctx.strokeStyle='#fff';ctx.stroke();ctx.lineWidth=2;ctx.strokeStyle='#e49a25';ctx.stroke();
+    }
+    if(focus){
+      const [c,i]=focus,r=Math.max(4,unit*.68);
+      ctx.beginPath();ctx.arc((c+.5)*unit,(i+.5)*unit,r,0,2*Math.PI);
+      ctx.lineWidth=4;ctx.strokeStyle='#fff';ctx.stroke();ctx.lineWidth=2;ctx.strokeStyle='#702a78';ctx.stroke();
+    }
+  });
+  if(!focus)put('readout',tr('点选任意一格，查看三幅图中同一位置的状态。','Select a site to inspect the same position in all three pictures.'));
+  else{
+    const [c,i]=focus,a=frames[0][i*n+c],b=frames[1][i*n+c];
+    const bit=v=>v?tr('空','hole'):tr('占据','occupied');
+    put('readout','(r, c) = ('+(i-t)+', '+c+')   ·   j = '+(2*t-c)+'   ·   '+ids[0]+' '+bit(a)+'   ·   '+ids[1]+' '+bit(b)+'   ·   '+(a===b?tr('相同','agree'):tr('不同','differ')));
+  }
+}
+plots.forEach(canvas=>canvas.addEventListener('click',e=>{
+  pause();const r=canvas.getBoundingClientRect();
+  focus=[(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height].map(v=>Math.max(0,Math.min(2*t,Math.floor(v*(2*t+1)))));outline();
+}));
+window.addEventListener('resize',outline);
+$('mark').onchange=outline;
+$('language').onclick=()=>{en=!en;labels();draw()};
+$('pair').onchange=()=>{pause();reset();go($('tick').value)};
+$('tick').oninput=e=>{pause();go(e.target.value)};
+$('prev').onclick=()=>{pause();go(t-1)};
+$('next').onclick=()=>{pause();go(t+1)};
+$('play').onclick=()=>{if(playing)pause();else{playing=true;playLabel();go(t===384?0:t+1)}};
+document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{pause();go(b.dataset.t)});
+reset();labels();go(64);
+</script>
+</body>
+</html>

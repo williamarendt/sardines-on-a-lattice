@@ -103,6 +103,15 @@ class Dynamics(unittest.TestCase):
             )
             self.assertEqual(report["minimal_period_p"], period)
 
+    def test_integer_hole_masks(self):
+        holes = {(-2, 3), (-1, 4)}
+        mask, origin = rule.holes_to_array(holes)
+        expected = rule.step_holes_set(holes)
+        for dtype in (np.uint8, np.int64):
+            with self.subTest(dtype=dtype):
+                result = rule.step_holes_array(mask.astype(dtype), origin)
+                self.assertEqual(rule.array_to_holes(*result), expected)
+
     def test_plane(self):
         h = {(0, 0)}
         for t, n in enumerate([1, 4, 13, 26, 45, 70]):
